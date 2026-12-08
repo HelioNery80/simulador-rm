@@ -16,8 +16,8 @@ var UNAVAIL = 'Assinatura indisponível no momento.';
 var premium = false, offerings = null, mgmtUrl = null, loadingPlans = false;
 var purchases = null, SDK = null, ERR = null, sdkP = null;
 var memAnon = null, memUid = null;
-var wrap = null, selPkg = null;
-function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+var wrap = null, selPkg = null, buying = false;
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function usable(){ return CONFIGURED && !!purchases; }
 
 var P_API = window.Premium = {
@@ -34,7 +34,7 @@ function anonId(){
   var v = null; try{ v = localStorage.getItem(KA); }catch(e){}
   if(!v){
     try{ v = SDK && SDK.generateRevenueCatAnonymousAppUserId ? SDK.generateRevenueCatAnonymousAppUserId() : null; }catch(e){ v = null; }
-    if(!v) v = 'srm_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    if(!v) v = 'srm_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return b.toString(16).padStart(2,'0');}).join(''));
     try{ localStorage.setItem(KA, v); }catch(e){}
   }
   memAnon = v; return v;
@@ -64,19 +64,26 @@ function loadSdk(){
 function active(ci){ var e=ci && ci.entitlements && ci.entitlements.active; return !!(e && e[C.entitlement||'premium']); }
 function setPremium(v){ v=!!v; var ch = v!==premium; premium=v; if(ch){ paintBadge(); try{ if(typeof refreshAll==='function') refreshAll(); }catch(e){} } }
 /* só altera o estado com resposta válida do SDK; falha mantém o que já estava (nunca libera) */
+var infoSeq=0;
+function applyInfo(ci){ infoSeq++; mgmtUrl = (ci && ci.managementURL) || mgmtUrl; setPremium(active(ci)); return premium; }
 function loadInfo(){
   if(!CONFIGURED) return Promise.resolve(premium);
+  var my=++infoSeq;
   return loadSdk().then(function(p){ return p.getCustomerInfo(); })
-    .then(function(ci){ mgmtUrl = (ci && ci.managementURL) || mgmtUrl; setPremium(active(ci)); return premium; })
+    .then(function(ci){ if(my===infoSeq) applyInfo(ci); return premium; })
     .catch(function(){ return premium; });
 }
+var lastCheck=0;
+function recheck(){ var now=Date.now(); if(now-lastCheck<30000) return; lastCheck=now; loadInfo(); }
+/* privacidade: só consulta o RevenueCat no carregamento se este navegador JÁ tem um ID salvo (comprou/restaurou antes) */
+function hasSavedId(){ try{ return !!(localStorage.getItem(KU)||localStorage.getItem(KA)); }catch(e){ return false; } }
 function init(){
   try{
     paintBadge(); decorate();
-    if(CONFIGURED) loadInfo();
+    if(CONFIGURED && hasSavedId()) loadInfo();
     /* ao voltar o foco para a aba, confirma de novo a assinatura (ex.: comprou em outra aba) */
-    window.addEventListener('focus', function(){ if(CONFIGURED) loadInfo(); });
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden && CONFIGURED) loadInfo(); });
+    window.addEventListener('focus', function(){ if(CONFIGURED && hasSavedId()) recheck(); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && CONFIGURED && hasSavedId()) recheck(); });
   }catch(e){ console.warn('premium-web init', e); }
 }
 
@@ -142,7 +149,7 @@ function paintBadge(){
 }
 function close(){ wrap.style.display='none'; }
 function openUrl(u){
-  if(!u) return;
+  if(!u || !/^(https:|mailto:)/i.test(String(u))) return;
   try{ var a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
   catch(e){ try{ window.open(u,'_blank'); }catch(_){} }
 }
@@ -162,13 +169,13 @@ function wireRestore(msg){
 }
 function doRestore(val, msg){
   val=String(val||'').trim();
-  if(!val||val.length<20||val.indexOf('@')>=0){ msg.textContent='Informe o ID de restauração (não use e-mail).'; return; }
+  if(!val||val.length<20||val.length>128||val.indexOf('@')>=0||!/^[\w$:.\-]+$/.test(val)){ msg.textContent='Informe o ID de restauração (não use e-mail).'; return; }
   if(!CONFIGURED){ msg.textContent=UNAVAIL; return; }
   msg.textContent='Restaurando…';
   var prev=currentId();
   loadSdk().then(function(p){
     return p.changeUser(val).then(function(ci){
-      if(active(ci)){ saveUid(val); setPremium(true); msg.textContent='Assinatura restaurada!'; setTimeout(close,900); return; }
+      if(active(ci)){ saveUid(val); applyInfo(ci); msg.textContent='Assinatura restaurada!'; setTimeout(close,900); return; }
       return p.changeUser(prev).then(function(ci2){ setPremium(active(ci2)); msg.textContent='Nenhuma assinatura ativa encontrada para este ID.'; });
     });
   }).catch(function(){
@@ -196,7 +203,7 @@ function trialOf(p){
     if(!m) return C.trialText||'';
     var u=[[m[1],'ano','anos'],[m[2],'mês','meses'],[m[3],'semana','semanas'],[m[4],'dia','dias']];
     for(var i=0;i<u.length;i++){ var n=+u[i][0]; if(n) return n+' '+(n===1?u[i][1]:u[i][2])+' grátis'; }
-    return C.trialText||'';
+    return '';
   }catch(e){ return ''; }
 }
 function plansHtml(pk){
@@ -275,17 +282,18 @@ function showPaywall(reason){
   wrap.querySelector('#premGo').onclick=function(){
     if(!CONFIGURED){ msg.textContent=UNAVAIL; return; }
     if(!selPkg){ msg.textContent='Plano não carregado. Tente novamente.'; refreshOfferings(); return; }
+    if(buying) return; buying=true;
     var go=this, pkg=selPkg;
     go.disabled=true; msg.textContent='Abrindo o checkout…';
     loadSdk().then(function(p){ return p.purchase({ rcPackage: pkg }); })
       .then(function(r){
         var ci=(r && r.customerInfo) || r;
-        setPremium(active(ci));
+        applyInfo(ci);
         if(premium){ msg.textContent='Pronto! Premium ativo. Obrigado!'; setTimeout(close,900); }
         else { msg.textContent='Compra concluída; aguardando confirmação…'; loadInfo(); }
       })
       .catch(function(e){ msg.textContent = isCancel(e) ? 'Compra cancelada.' : 'Não foi possível concluir a compra.'; })
-      .then(function(){ paintCta(); });
+      .then(function(){ buying=false; paintCta(); });
   };
   wireRestore(msg);
   paintCta();
