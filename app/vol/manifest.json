@@ -1,0 +1,108 @@
+{
+ "v": 2,
+ "fallback": null,
+ "regions": {
+  "cranio": "icbm152",
+  "hipofise": "icbm152",
+  "orbitas": "icbm152",
+  "atm": "icbm152",
+  "pescoco": "cervical-sg-amu01-t1w",
+  "plexo": null,
+  "c-cervical": "cervical-sg-amu01-t2w",
+  "c-toracica": null,
+  "coluna": "lombar-22304-img02",
+  "sacroiliacas": "lombar-22304-img02",
+  "ombro": null,
+  "cotovelo": null,
+  "punho": null,
+  "quadril": null,
+  "joelho": null,
+  "tornozelo": null,
+  "coxa-perna": null,
+  "torax": null,
+  "abdomen": null,
+  "enterografia": null,
+  "pelve": null,
+  "prostata": null,
+  "cardiaca": null,
+  "angio": null,
+  "mama": null
+ },
+ "volumes": {
+  "cervical-sg-amu01-t1w": {
+   "file": "cervical-sg-amu01-t1w.92ac22f3.srv",
+   "bytes": 2558902,
+   "sha256": "92ac22f301c95cca299cc42389f09da91d9df96448c9af4ac000bbbf8908aef1",
+   "short": "cabeça/cervical T1, Spine Generic",
+   "creditShort": "Cohen-Adad et al. 2021, Spine Generic",
+   "lab": {
+    "pixelMm": 1.4,
+    "zOffset": 0,
+    "tissueModel": "none",
+    "maskThr": 12
+   },
+   "label": "Cabeca e coluna cervical T1w sagital 3D (Spine Generic sub-amu01)",
+   "patient": "Cabeca e coluna cervical T1w sagital 3D (Spine Generic sub-amu01)",
+   "credit": "Cohen-Adad J, et al. (2021). Open-access quantitative MRI data of the spinal cord and reproducibility across participants, sites and manufacturers (spine-generic multi-subject, sub-amu01). Sci Data 8:219, doi:10.1038/s41597-021-00941-8; dataset doi:10.5281/zenodo.4299140",
+   "license": "CC BY 4.0",
+   "url": "https://doi.org/10.5281/zenodo.4299140"
+  },
+  "cervical-sg-amu01-t2w": {
+   "file": "cervical-sg-amu01-t2w.79974101.srv",
+   "bytes": 1752912,
+   "sha256": "799741010627fe0b7bae91b23dfd9cd4a2a3e05af34825181ca75ec60cdd765c",
+   "short": "cervical T2, Spine Generic",
+   "creditShort": "Cohen-Adad et al. 2021, Spine Generic",
+   "lab": {
+    "pixelMm": 1.1,
+    "zOffset": 0,
+    "tissueModel": "none",
+    "maskThr": 12
+   },
+   "label": "Coluna cervical T2w sagital 3D SPACE (Spine Generic sub-amu01)",
+   "patient": "Coluna cervical T2w sagital 3D SPACE (Spine Generic sub-amu01)",
+   "credit": "Cohen-Adad J, et al. (2021). Open-access quantitative MRI data of the spinal cord and reproducibility across participants, sites and manufacturers (spine-generic multi-subject, sub-amu01). Sci Data 8:219, doi:10.1038/s41597-021-00941-8; dataset doi:10.5281/zenodo.4299140",
+   "license": "CC BY 4.0",
+   "url": "https://doi.org/10.5281/zenodo.4299140"
+  },
+  "icbm152": {
+   "file": "icbm152.dc3c7e0d.srv",
+   "bytes": 714728,
+   "sha256": "dc3c7e0de76b44c9e0439f641af0019ed12817be7f83beed97b96c749b5da9c8",
+   "short": "ICBM152",
+   "creditShort": "MNI ICBM152 (Fonov et al.)",
+   "lab": {
+    "pixelMm": 0.72,
+    "zOffset": 4,
+    "tissueModel": "brain-gm-wm",
+    "maskThr": 12
+   },
+   "label": "Volume de referência ICBM152 T1 (cérebro)",
+   "patient": "ICBM152 (template)",
+   "fileTag": "ICBM152_T1",
+   "seriesKey": "icbm152-t1-axial",
+   "credit": "MNI ICBM 2009a Nonlinear Symmetric (Fonov et al., NeuroImage 2009/2011; McConnell Brain Imaging Centre, MNI/McGill), distribuído no pacote nilearn (BSD-3). Volume reamostrado a 1,5 mm.",
+   "license": "Template ICBM152: uso e redistribuição com aviso de copyright e citação (confira os termos em bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009).",
+   "url": "https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009",
+   "contrast": "t1"
+  },
+  "lombar-22304-img02": {
+   "file": "lombar-22304-img02.48e3a674.srv",
+   "bytes": 1710278,
+   "sha256": "48e3a674af6f1e1b3f3a411cfcc64f2f14e1dba3b95837251d733dd9ee34887f",
+   "short": "lombar T2, Zenodo 22304",
+   "creditShort": "Chu et al. 2015, Zenodo 22304",
+   "lab": {
+    "pixelMm": 1.6,
+    "zOffset": 0,
+    "tissueModel": "none",
+    "maskThr": 12
+   },
+   "label": "Coluna lombar/sacro T2 sagital (Zenodo 22304, Img_02)",
+   "patient": "Coluna lombar/sacro T2 sagital (Zenodo 22304, Img_02)",
+   "credit": "Chu C, Belavy DL, Armbrecht G, Bansmann M, Felsenberg D, Zheng G (2015). Annotated T2-weighted MR images of the Lower Spine. Zenodo, doi:10.5281/zenodo.22304",
+   "license": "CC0 1.0",
+   "url": "https://doi.org/10.5281/zenodo.22304"
+  }
+ }
+}
