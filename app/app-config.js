@@ -3,7 +3,7 @@ window.APP_CONFIG = {
   /* Chaves PÚBLICAS do SDK do RevenueCat (Project settings > API keys). Enquanto forem 'REPLACE_*', o app NÃO libera nada premium. */
   rcKeyAndroid: 'REPLACE_GOOGLE_PUBLIC_SDK_KEY',   // começa com goog_
   rcKeyIos:     'REPLACE_APPLE_PUBLIC_SDK_KEY',    // começa com appl_
-  rcKeyWeb:     'pdl_pOOwLmYxWtKekjvcaqJykTjhNHzr', // Web Billing (navegador/PC); enquanto 'REPLACE*', o Premium web fica indisponível
+  rcKeyWeb:     'pdl_SUiCfYOejyreluoduGdYkrvGwkaR', // Web Billing (navegador/PC); enquanto 'REPLACE*', o Premium web fica indisponível
   entitlement:  'premium',                          // identificador do "Entitlement" no RevenueCat
   trialText:    '7 dias grátis',                    // exibido se a loja não informar o período de teste
   /* Regiões liberadas sem assinatura (ids de REGIONS). Todas as demais + Lab de Imagem + Estúdio exigem assinatura. */
