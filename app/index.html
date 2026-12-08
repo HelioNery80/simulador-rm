@@ -1265,7 +1265,9 @@ function labOf(vol){
     maskThr: m.maskThr!=null ? m.maskThr : 12
   };
 }
-function idxOf(vol){ const NX=vol.nx, NY=vol.ny; return (x,y,z)=> (NX-1-x) + NX*((NY-1-y) + NY*z); }
+/* volumes de coluna/pescoço vêm de aquisição sagital nativa (meta.native==='sagital') e estão gravados com a linha 0 = POSTERIOR
+   (ordem da aquisição, sem reorientar). Para eles a linha cresce com y (anterior-positivo); o ICBM mantém linha 0 = anterior. */
+function idxOf(vol){ const NX=vol.nx, NY=vol.ny, nativeSag=!!(vol.meta&&vol.meta.native==='sagital'); return (x,y,z)=> (NX-1-x) + NX*((nativeSag ? y : NY-1-y) + NY*z); }
 /* interpolação trilinear no canal `arr`; f(v) opcional transforma o valor do voxel (máscara t1>thr) */
 function sampler(vol, arr, f, oob0){
   const NX=vol.nx, NY=vol.ny, NZ=vol.nz, idx=idxOf(vol);
@@ -15112,8 +15114,13 @@ function regvolDropSeries(){
 function regvolFmt(n){ return String(Math.round(n*1e4)/1e4).replace('.',','); }
 function regvolInstall(vol, volId, entry){
   const VS=window.VolStore;
-  const ch=(vol.meta.channels.find(c=>c.role==='image')||vol.meta.channels[0]).name, v=vol.ch[ch];
+  const ch=(vol.meta.channels.find(c=>c.role==='image')||vol.meta.channels[0]).name;
   const NX=vol.nx, NY=vol.ny, NZ=vol.nz, r4=x=>Math.round(x*1e4)/1e4, sx=r4(vol.sx), sy=r4(vol.sy), sz=r4(vol.sz);
+  /* aquisição sagital nativa (coluna/pescoço): linha 0 = posterior no armazenamento. Reordena as linhas de cada corte numa cópia
+     (o buffer do VolStore fica intacto: o Laboratório lê o original e trata a ordem em regvol-source.js) -> linha 0 = anterior, como o ICBM */
+  let v=vol.ch[ch];
+  if(vol.meta.native==='sagital'){ const n0=NX*NY, t=new Uint8Array(v.length);
+    for(let k=0;k<NZ;k++) for(let r=0;r<NY;r++){ const s=k*n0+(NY-1-r)*NX; t.set(v.subarray(s,s+NX), k*n0+r*NX); } v=t; }
   let wc, ww; const w=vol.meta.wcww;
   if(w && typeof w[0]==='number' && typeof w[1]==='number'){ wc=w[0]; ww=w[1]; }
   else { /* janela: percentil 99,8 dos voxels de tecido (igual ao build anterior) */
