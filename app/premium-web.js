@@ -187,12 +187,12 @@ function pkgs(){
 }
 function isAnn(p){ return !!p && /annual/i.test(p.packageType||''); }
 function defPkg(pk){ for(var i=0;i<pk.length;i++){ if(isAnn(pk[i])) return pk[i]; } return pk[0]||null; }
-function priceOf(p){ var b=(p&&p.rcBillingProduct)||{}; return b.currentPriceString || ''; }
+function priceOf(p){ var b=(p&&p.rcBillingProduct)||{}, cp=b.currentPrice||b.price||{}; return cp.formattedPrice || b.currentPriceString || ''; }
 function trialOf(p){
   try{
-    var b=(p&&p.rcBillingProduct)||{}, so=b.defaultSubscriptionOption||{}, f=so.freePhase;
+    var b=(p&&p.rcBillingProduct)||{}, so=b.defaultSubscriptionOption||{}, f=so.trial||so.freePhase||b.freeTrialPhase;
     if(!f) return '';
-    var m=/^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec((f.billingPeriod&&f.billingPeriod.iso8601)||'');
+    var m=/^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$/.exec(f.periodDuration||(f.billingPeriod&&f.billingPeriod.iso8601)||'');
     if(!m) return C.trialText||'';
     var u=[[m[1],'ano','anos'],[m[2],'mês','meses'],[m[3],'semana','semanas'],[m[4],'dia','dias']];
     for(var i=0;i<u.length;i++){ var n=+u[i][0]; if(n) return n+' '+(n===1?u[i][1]:u[i][2])+' grátis'; }
