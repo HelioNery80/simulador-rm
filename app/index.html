@@ -9848,6 +9848,7 @@ window.addEventListener('load',function(){ if(lang!=='pt') full(); });
       var x = new URL(String(u && u.url || u), location.href);
       if(x.protocol!=='http:' && x.protocol!=='https:') return true;
       if(x.origin===location.origin) return true;
+      if(/(^|\.)(revenuecat\.com|rev\.cat|paddle\.com)$/.test(x.hostname)) return true; /* pagamento (somente PC/web) */
       return API.netOn() && /(^|\.)(drive\.google\.com|drive\.usercontent\.google\.com|googleapis\.com)$/.test(x.hostname);
     }catch(e){ return false; }
   }
