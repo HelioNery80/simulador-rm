@@ -12914,6 +12914,12 @@ function handleDragMove(v, evt){
 });
 function applyViewportZoom(v){
   const vs = vpState[v];
+  /* zoom sincronizado: o zoom de um viewport é propagado aos outros dois (o pan continua individual) */
+  if(!applyViewportZoom._sync){
+    applyViewportZoom._sync = true;
+    try{ ['A','B','C'].forEach(o=>{ if(o!==v && vpState[o] && vpState[o].zoom!==vs.zoom){ vpState[o].zoom = vs.zoom; applyViewportZoom(o); } }); }
+    finally{ applyViewportZoom._sync = false; }
+  }
   const base = document.getElementById('base'+v), over = document.getElementById('over'+v);
   const badge = document.getElementById('zoomBadge'+v);
   const zoomed = Math.abs(vs.zoom-1)>0.001;
