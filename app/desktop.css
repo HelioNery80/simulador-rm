@@ -21,3 +21,17 @@ select, input[type=text], input[type=number]{min-height:36px;font-size:13px;}
   .panel{padding:14px;}
   .panel-title{margin:-14px -14px 12px;}
 }
+/* PC (>=1200px): localizador de 3 planos ocupa a largura toda; viewports ~3x maiores.
+   As colunas laterais (casos e séries) descem para a linha abaixo do localizador. */
+@media (min-width:1200px){
+  /* PC: telas de imagem ~3x maiores. Coluna esquerda (região/casos) fica ao lado; séries carregadas descem sob o localizador */
+  .app.app{max-width:1900px !important;}
+  .app .workspace{grid-template-columns:260px minmax(0,1fr) !important;align-items:start;}
+  .app .workspace > .side-panel:first-child{grid-column:1;grid-row:1 / span 2;}
+  .app .workspace > .panel:not(.side-panel){grid-column:2;grid-row:1;}
+  .app .workspace > .side-panel:last-child{grid-column:2;grid-row:2;}
+  .app .workspace > .panel:not(.side-panel) .viewports{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .app .workspace > .panel:not(.side-panel) .viewport{aspect-ratio:4/3;}
+  .app .workspace > .panel:not(.side-panel) .vp-corner{font-size:12px;}
+  .app .workspace > .panel:not(.side-panel) .vp-tool-btn{width:24px;height:24px;font-size:14px;}
+}

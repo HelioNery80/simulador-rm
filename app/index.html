@@ -14397,7 +14397,7 @@ function evaluate(){
   const rows = checks.map(c=>{
     const ok=inRange(c.v,c.range); if(ok) hits++;
     const why = ok ? null : explainDeviation(c.label==='Nº de partições'?'Nº de cortes':c.label, c.v, c.range);
-    return {level:ok?'good':'warn', why, text: ok
+    return {level:ok?'good':'warn', why, key:c.label, text: ok
       ? `${c.label} dentro da faixa de referência (${c.range[0]}–${c.range[1]} ${c.unit}) para ${refName}.`
       : `${c.label} = ${c.v} ${c.unit} fora da faixa de referência (${c.range[0]}–${c.range[1]} ${c.unit}) para ${refName}.`};
   });
@@ -14918,9 +14918,12 @@ function refreshAll(){
     const sb=document.querySelector('.score-box'); if(sb){sb.style.setProperty('--fx-p',ev.score); sb.style.setProperty('--fx-c',rc[ev.score>=80?'good':ev.score>=55?'warn':'bad']);}
   }catch(e){}
   try{ if(window.fxGlobalUpdate) window.fxGlobalUpdate(); }catch(e){}
+  fixBindEvalList();
   const evalList = document.getElementById('evalList'); const __evBuf = document.createElement('div'); /* A08: monta fora do DOM e só troca se mudou */
   [...ev.rows, ...ev.pos, ...ev.scen, ...art.map(a=>Object.assign({}, a, {why:a.why||artWhy(a)}))].forEach(row=>{
     const div=document.createElement('div'); div.className='eval-row';
+    const fx = fixTokenFor(row);
+    if(fx){ div.classList.add('eval-jump'); div.dataset.fix=fx; div.setAttribute('role','button'); div.tabIndex=0; div.title='Clique para ir ao campo'; }
     const whyHtml = row.why ? `<br><span class="eval-why">↳ ${row.why}</span>` : '';
     div.innerHTML = `<span class="dot ${row.level}"></span><span>${row.text}${whyHtml}</span>`;
     __evBuf.appendChild(div);
@@ -14928,6 +14931,79 @@ function refreshAll(){
   if(evalList.__a08h !== __evBuf.innerHTML || !evalList.firstChild){ evalList.__a08h = __evBuf.innerHTML; evalList.replaceChildren(...__evBuf.childNodes); }
   renderCaseCard(); updateEffectBox();
   saveDraftDebounced();
+}
+
+/* ---------- Ir ao controle de um item não conforme (clique/Enter no painel de avaliação) ----------
+   Só itens com nível diferente de 'good' ganham data-fix. Tabelas ficam dentro das funções (sem TDZ no carregamento). */
+function fixTokenFor(row){
+  if(!row || row.level==='good') return null;
+  const BY_KEY = {'TR':'lbl:TR','TE':'lbl:TE','TI':'lbl:TI','Flip angle':'lbl:Flip angle','FOV':'lbl:FOV','Matriz':'lbl:Matriz',
+    'Espessura':'lbl:Espessura','Gap':'lbl:Gap','NEX':'lbl:NEX','Bandwidth':'lbl:Bandwidth','Aceleração':'lbl:Aceleração',
+    'Nº de cortes':'slices','Nº de partições':'slices','Cobertura da pilha':'slices','Cobertura no plano (FOV)':'lbl:FOV',
+    'Wrap-around':'lbl:FOV','Direção de fase':'lbl:Freq Dir','Angulação':'oblique','Centralização':'center'};
+  const k = row.key || row.crit;
+  if(k && BY_KEY[k]) return BY_KEY[k];
+  const plain = String(row.text||'').replace(/<[^>]+>/g,'');
+  const BY_TEXT = [
+    [/Matriz de fase/,'lbl:Matriz fase'], [/FOV abaixo|aliasing|wrap-around/i,'lbl:FOV'], [/Matriz baixa/,'lbl:Matriz'],
+    [/Deslocamento químico/,'lbl:Bandwidth'], [/^TI \(/,'lbl:TI'], [/^TE |Ângulo mágico/,'lbl:TE'],
+    [/TR menor ou igual|bSSFP com TR|^TR /,'lbl:TR'], [/Fat Sat|Chem Sat/,'opt:fatsat'], [/Acoustic Reduction/,'opt:acousticReduction'],
+    [/EPI sem aceleração/,'lbl:Aceleração'], [/sequência de [\d,.]+ min/,'lbl:Aceleração'], [/Pulsação do LCR|Flow Compensation/,'opt:flowComp'],
+    [/movimento fisiológico/,'opt:cardiacGating'], [/Aquisição 3D com tempo/,'slices'],
+    [/risco de movimento|Protocolo pediátrico com tempo|NEX alto/,'lbl:NEX'], [/bandwidth|Bandwidth/,'lbl:Bandwidth'],
+    [/EPI\/espiral|DWI EPI|BOLD EPI|não robusta|Paciente agitado|Implante metálico \+/,'lbl:Pulse'],
+    [/Implante metálico em 3 T|prefira 1,5 T|Marcapasso\/DAI em 3 T/,'lbl:Campo (B0)'], [/SAR estimado/,'lbl:Flip angle'],
+    [/^Application "/,'lbl:Application'], [/^ZIP/,'opt:zip'], [/Região com movimento/,'opt:cardiacGating']
+  ];
+  const hit = BY_TEXT.find(x=>x[0].test(plain));
+  return hit ? hit[1] : null;
+}
+function fixResolve(tok){
+  if(tok==='center'){ const ax=PED_AXES[effPlane()]||PED_AXES.Axial; return document.getElementById(['cursorX','cursorY','cursorZ'][ax.thr]); }
+  if(tok==='oblique'){
+    if(state.scanPlane!=='Obliquo') return document.getElementById('scanPlaneSelect');
+    return document.getElementById(Math.abs(state.obliqueAngle2||0)>Math.abs(state.obliqueAngle||0)?'obliqueAngle2':'obliqueAngle');
+  }
+  if(tok.startsWith('opt:')){
+    const o = IMAGING_OPTIONS.find(x=>x.key===tok.slice(4));
+    const chip = o && [...document.querySelectorAll('#paramGroups .io-chip')].find(c=>{ const s=c.querySelector('span'); return s && s.textContent===o.label; });
+    return chip ? chip.querySelector('input') : null;
+  }
+  const labels = tok==='slices' ? ['Nº de cortes','Nº de partições'] : [tok.slice(4)];
+  const fields = [...document.querySelectorAll('#paramGroups .field')];
+  for(const lab of labels){
+    const w = fields.find(f=>{ const l=f.querySelector('label'); return l && l.textContent.trim()===lab; });
+    if(w){ const el = w.querySelector('input[type=number],select') || w.querySelector('input,button'); if(el) return el; }
+  }
+  return null;
+}
+function fixGoTo(tok){
+  const mobile = !!(window.matchMedia && window.matchMedia('(max-width:820px)').matches);
+  if(mobile){ const tb=document.getElementById('a10t-par'); if(tb && document.body.getAttribute('data-a10-tab')!=='par') tb.click(); }
+  if(tok==='lbl:NEX'||tok==='lbl:Bandwidth'||tok==='lbl:Aceleração'){ if(!advancedParamsExpanded){ advancedParamsExpanded=true; buildParams(); } }
+  const run = ()=>{
+    const el = fixResolve(tok); if(!el) return;
+    const box = el.closest('.field, .cursor-field, .io-chip') || el.parentElement;
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+    box.classList.remove('fix-jump'); void box.offsetWidth; box.classList.add('fix-jump');
+    clearTimeout(box.__fixT); box.__fixT = setTimeout(()=>box.classList.remove('fix-jump'), 2000);
+  };
+  if(mobile) setTimeout(run, 80); else run();
+}
+function fixBindEvalList(){
+  const list = document.getElementById('evalList'); if(!list || list.__fixBound) return;
+  list.__fixBound = true;
+  list.addEventListener('click', e=>{ const r = e.target.closest && e.target.closest('.eval-row[data-fix]'); if(r) fixGoTo(r.dataset.fix); });
+  list.addEventListener('keydown', e=>{ if(e.key!=='Enter' && e.key!==' ') return; const r = e.target.closest && e.target.closest('.eval-row[data-fix]'); if(r){ e.preventDefault(); fixGoTo(r.dataset.fix); } });
+  if(!document.getElementById('fixJumpCss')){
+    const s = document.createElement('style'); s.id = 'fixJumpCss';
+    s.textContent = '.eval-row.eval-jump{cursor:pointer;}.eval-row.eval-jump:hover{filter:brightness(1.12);}' +
+      '.eval-row.eval-jump:focus-visible{outline:2px solid #ffc43d;outline-offset:2px;}' +
+      '.fix-jump{outline:2px solid rgba(255,196,61,.85);outline-offset:3px;animation:fixJumpPulse 2s ease-out 1;}' +
+      '@keyframes fixJumpPulse{0%{box-shadow:0 0 0 0 rgba(255,196,61,0);}20%{box-shadow:0 0 0 5px rgba(255,196,61,.45);}100%{box-shadow:0 0 0 0 rgba(255,196,61,0);}}';
+    document.head.appendChild(s);
+  }
 }
 
 function tickClock(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-BR'); }
