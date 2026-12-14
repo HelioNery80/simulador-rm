@@ -74,9 +74,14 @@ function loadInfo(){
     .catch(function(){ return premium; });
 }
 var lastCheck=0;
-function recheck(){ var now=Date.now(); if(now-lastCheck<30000) return; lastCheck=now; loadInfo(); }
+function recheck(){ var now=Date.now(); if(now<waitUntil && !premium){ lastCheck=now; pollPay(); return; } if(now-lastCheck<30000) return; lastCheck=now; loadInfo(); }
 /* privacidade: só consulta o RevenueCat no carregamento se este navegador JÁ tem um ID salvo (comprou/restaurou antes) */
 function hasSavedId(){ try{ return !!(localStorage.getItem(KU)||localStorage.getItem(KA)); }catch(e){ return false; } }
+/* pagamento em NOVA ABA: Web Purchase Link do RevenueCat (checkout do Paddle numa página própria) */
+var LINK = (typeof C.payLink==='string' && /^https:\/\/pay\.rev\.cat\//.test(C.payLink)) ? C.payLink.replace(/\/+$/,'') : '';
+var waitUntil=0, pollT=null;
+function payUrl(pkgId){ return LINK+'/'+encodeURIComponent(currentId())+'?package_id='+encodeURIComponent(pkgId||'$rc_annual'); }
+function pollPay(){ clearTimeout(pollT); if(premium || Date.now()>waitUntil) return; loadInfo().then(function(v){ if(v){ waitUntil=0; try{ close(); }catch(e){} } }); pollT=setTimeout(pollPay,6000); }
 function init(){
   try{
     paintBadge(); decorate();
@@ -281,6 +286,9 @@ function showPaywall(reason){
   wrap.querySelector('#premPriv').onclick=function(){ openUrl(C.privacyUrl); };
   wrap.querySelector('#premGo').onclick=function(){
     if(!CONFIGURED){ msg.textContent=UNAVAIL; return; }
+    if(LINK){ openUrl(payUrl(selPkg && selPkg.identifier)); waitUntil=Date.now()+20*60000;
+      msg.textContent='O pagamento abriu em uma nova aba. Depois de concluir, volte para esta aba: o Premium libera sozinho.';
+      clearTimeout(pollT); pollT=setTimeout(pollPay,8000); return; }
     if(!selPkg){ msg.textContent='Plano não carregado. Tente novamente.'; refreshOfferings(); return; }
     if(buying) return; buying=true;
     var go=this, pkg=selPkg;

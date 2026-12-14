@@ -11,5 +11,6 @@ window.APP_CONFIG = {
   lockLab: true, lockStudio: true,
   privacyUrl:   'https://helionery80.github.io/simulador-rm/privacidade.html',
   termsUrl:     'https://helionery80.github.io/simulador-rm/termos.html',
-  supportEmail: 'nery.helio@gmail.com'
+  supportEmail: 'nery.helio@gmail.com',
+  payLink:      'https://pay.rev.cat/mlarivpxmfbcfios'  // Web Purchase Link do RevenueCat: pagamento em nova aba
 };
