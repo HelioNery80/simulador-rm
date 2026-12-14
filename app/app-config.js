@@ -12,5 +12,5 @@ window.APP_CONFIG = {
   privacyUrl:   'https://helionery80.github.io/simulador-rm/privacidade.html',
   termsUrl:     'https://helionery80.github.io/simulador-rm/termos.html',
   supportEmail: 'nery.helio@gmail.com',
-  payLink:      'https://pay.rev.cat/mlarivpxmfbcfios'  // Web Purchase Link do RevenueCat: pagamento em nova aba
+  payLink:      ''  /* aguardando aprovação do domínio pay.rev.cat no Paddle: https://pay.rev.cat/mlarivpxmfbcfios */  // Web Purchase Link do RevenueCat: pagamento em nova aba
 };

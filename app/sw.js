@@ -1,7 +1,7 @@
 /* Service worker do Simulador RM (PC/navegador, tela aberta). Build: 3a1b2c21
    App: cache-first para arquivos estáticos; index.html em network-first (sempre pega a versão nova quando online).
    Volumes vol/*.srv ficam em cache separado (srm-paid-vol-v1), que sobrevive às atualizações do app. */
-var CACHE='srm-paid-v2';
+var CACHE='srm-paid-v3';
 var VOLCACHE='srm-paid-vol-v1';
 var DEFAULT_VOL='./vol/icbm152.dc3c7e0d.srv';
 var FILES=["./", "./index.html", "./volstore.js", "./vol/manifest.json", "./app-config.js", "./premium-web.js", "./mobile.css", "./mobile.js", "./desktop.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
