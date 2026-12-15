@@ -9,18 +9,35 @@
   var ESCALA_MM = 0.8;
   // mm por pixel do topograma, estimado por região (altura real aproximada da área do topograma ÷ altura em px).
   var ESCALA_REGIAO = { cranio: 0.41, face: 0.45, pescoco: 0.6, cervical: 0.3, ombro: 0.75, toracica: 0.85, tap: 0.8, lombar: 0.56, punho: 0.34, joelho: 0.67, pe: 0.78, corpo: 3.5 };
-  // Nome da incidência do topograma principal (o que vem com os cortes reais posicionados).
-  var TOPO1_NOME = { cranio: 'LATERAL', face: 'AP', pescoco: 'LATERAL (reconstr. sagital)', cervical: 'LATERAL (reconstr. sagital)', ombro: 'AP', toracica: 'LATERAL (reconstr. sagital)', tap: 'AP', lombar: 'LATERAL (reconstr. sagital)', punho: 'AP', joelho: 'AP (reconstr. coronal)', pe: 'LATERAL', corpo: 'AP (reconstr. coronal)' };
-  // Segundo topograma real (incidência ortogonal) e o alinhamento com o principal: y2 = a·y1 + b (pontos anatômicos
-  // conferidos à mão: vértex/mento, dentes/fúrcula, C7/T12, ápices/diafragma, L1/L4). cx = centro do corpo em px; mm = mm/px.
-  var TOPO2 = {
-    cranio:   { file: 'data/face/scout.jpg',              nome: 'AP',      a: 0.917, b: 36.3,   cx: 300, mm: 0.45 },
-    face:     { file: 'data/cranio/scout.jpg',            nome: 'LATERAL', a: 1.0905, b: -39.6, cx: 270, mm: 0.41 },
-    pescoco:  { file: 'data/topo2/cabeca_pescoco_ap.jpg', nome: 'AP',      a: 0.744, b: 73.4,   cx: 250, mm: 0.8 },
-    cervical: { file: 'data/topo2/cabeca_pescoco_ap.jpg', nome: 'AP',      a: 0.303, b: 173.8,  cx: 250, mm: 1.0 },
-    toracica: { file: 'data/topo2/torax_ap.jpg',          nome: 'AP',      a: 1.446, b: 122.8,  cx: 297, mm: 0.59 },
-    tap:      { file: 'data/topo2/tronco_lat.jpg',        nome: 'LATERAL', a: 1.5,   b: 100,    cx: 320, mm: 0.53 },
-    lombar:   { file: 'data/topo2/abdome_ap.jpg',         nome: 'AP',      a: 0.946, b: 334,    cx: 300, mm: 0.59 }
+  // Dois topogramas reais por região: painel 1 = AP, painel 2 = PERFIL (imagens reais do Posicionamento em TC,
+  // SCOUT_IMG; não são necessariamente do mesmo paciente). Alinhamento por pontos anatômicos conferido à mão:
+  // y_vista = a·y + b, em relação à imagem principal da região. cx = centro do corpo em px; mm = mm/px.
+  // file null = usa a própria imagem principal da região (r.scout.file), com a = 1, b = 0.
+  var TOPOS = {
+    cranio:   { ap: { file: 'data/face/scout.jpg', a: 0.917, b: 36.3, cx: 300, mm: 0.45 },
+                lat: { file: null, mm: 0.41 } },
+    face:     { ap: { file: null, mm: 0.45 },
+                lat: { file: 'data/cranio/scout.jpg', a: 1.0905, b: -39.6, cx: 270, mm: 0.41 } },
+    pescoco:  { ap: { file: 'data/topo2/cabeca_pescoco_ap.jpg', a: 0.744, b: 73.4, cx: 250, mm: 0.8 },
+                lat: { file: 'data/topo2/pescoco_lat.jpg', a: 0.65, b: 57, cx: 390, mm: 0.92 } },
+    cervical: { ap: { file: 'data/topo2/cabeca_pescoco_ap.jpg', a: 0.303, b: 173.8, cx: 250, mm: 1.0 },
+                lat: { file: 'data/topo2/pescoco_lat.jpg', a: 0.2647, b: 144.7, cx: 390, mm: 1.13 } },
+    ombro:    { ap: { file: null, mm: 0.75 },
+                lat: { file: 'data/topo2/pescoco_lat.jpg', a: 1.0, b: 141, cx: 300, mm: 0.75 } },
+    toracica: { ap: { file: 'data/topo2/torax_ap.jpg', a: 1.446, b: 122.8, cx: 297, mm: 0.59 },
+                lat: { file: 'data/topo2/tronco_lat.jpg', a: 2.035, b: 180.6, cx: 300, mm: 0.42 } },
+    tap:      { ap: { file: null, mm: 0.8 },
+                lat: { file: 'data/topo2/corpo_lat.jpg', a: 1.026, b: 117, cx: 275, mm: 0.78 } },
+    lombar:   { ap: { file: 'data/topo2/abdome_ap.jpg', a: 0.946, b: 334, cx: 300, mm: 0.59 },
+                lat: { file: 'data/topo2/lombar_lat.jpg', a: 1.241, b: 202.8, cx: 300, mm: 0.45 } },
+    punho:    { ap: { file: null, mm: 0.34 },
+                lat: { file: 'data/topo2/punho_lat.jpg', a: 1.394, b: 318, cx: 200, mm: 0.244 } },
+    joelho:   { ap: { file: 'data/topo2/joelho_ap.jpg', a: 1.28, b: 64, cx: 175, mm: 0.52 },
+                lat: { file: 'data/topo2/joelho_lat.jpg', a: 1.146, b: 8.6, cx: 280, mm: 0.585 } },
+    pe:       { ap: { file: 'data/topo2/pe_ap.jpg', a: 0.75, b: 216, cx: 300, mm: 1.04 },
+                lat: { file: 'data/topo2/pe_lat.jpg', a: 0.656, b: 420.8, cx: 230, mm: 1.19 } },
+    corpo:    { ap: { file: 'data/tap/scout.jpg', a: 5.02, b: -388, cx: 300, mm: 0.70 },
+                lat: { file: 'data/topo2/corpo_lat.jpg', a: 5.15, b: -281, cx: 275, mm: 0.68 } }
   };
   // Tolerância de toque/clique para pegar as linhas da faixa, em pixels de tela.
   var ALCA_TELA = 10;
@@ -82,6 +99,8 @@
     faixa: { y0: 0, y1: 0 }, // início e fim da varredura, em pixels do topograma
     scout: null,           // Image do topograma carregado
     scoutId: null,         // id da região a que o topograma carregado pertence
+    topoAP: null,          // Image do topograma AP (painel 1) da região atual, ou null
+    topoLat: null,         // Image do topograma PERFIL (painel 2) da região atual, ou null
     series: [],            // séries adquiridas na sessão
     seq: 0,                // contador de aquisições
     v2: { serie: null, corte: 0, janela: 'partesMoles' },  // janela AQUISIÇÃO
@@ -224,12 +243,20 @@
     montarFases(r);
     faixaDoExame();
     renderRegioes();
+    // Janelas de aquisição: AQUISIÇÃO recebe a última série da região e COMPARAÇÃO a penúltima
+    var daRegiao = S.series.filter(function (s) { return s.regiao === r.id; });
+    S.v2.serie = daRegiao.length ? daRegiao[daRegiao.length - 1] : null;
+    S.v2.corte = 0;
+    S.v3.serie = daRegiao.length > 1 ? daRegiao[daRegiao.length - 2] : null;
+    renderSeriesSelect();
     S.scoutId = null;
     S.scout = null;
+    S.topoAP = null;
+    S.topoLat = null;
     atualizarTudo();
-    S.scout2 = null;
-    var t2 = TOPO2[r.id];
-    if (t2) carregarImagem(t2.file).then(function (im) { if (S.regiao !== r) return; S.scout2 = im; atualizarTudo(); }).catch(function () {});
+    var t = TOPOS[r.id] || { ap: { file: null }, lat: { file: null } };
+    if (t.ap.file) carregarImagem(t.ap.file).then(function (im) { if (S.regiao !== r) return; S.topoAP = im; atualizarTudo(); }).catch(function () {});
+    if (t.lat.file) carregarImagem(t.lat.file).then(function (im) { if (S.regiao !== r) return; S.topoLat = im; atualizarTudo(); }).catch(function () {});
     carregarImagem(r.scout.file).then(function (im) {
       if (S.regiao !== r) return; // troca de região enquanto carregava
       S.scout = im;
@@ -468,11 +495,19 @@
     return null;
   }
 
+  // qual 1 = painel AP, qual 2 = painel PERFIL. Devolve null enquanto a vista não carregou.
   function vistaTopo(qual) {
     var r = S.regiao; if (!r) return null;
-    if (qual === 1) return S.scout && S.scoutId === r.id ? { img: S.scout, w: r.scout.w, h: r.scout.h, a: 1, b: 0, cx: r.scout.w / 2, mm: ESCALA_MM } : null;
-    var t = TOPO2[r.id]; if (!t || !S.scout2) return null;
-    return { img: S.scout2, w: S.scout2.naturalWidth, h: S.scout2.naturalHeight, a: t.a, b: t.b, cx: t.cx, mm: t.mm };
+    var t = TOPOS[r.id]; if (!t) return null;
+    var v = qual === 1 ? t.ap : t.lat;
+    if (!v.file) {
+      // Usa a própria imagem principal da região
+      if (!S.scout || S.scoutId !== r.id) return null;
+      return { img: S.scout, w: r.scout.w, h: r.scout.h, a: 1, b: 0, cx: r.scout.w / 2, mm: v.mm };
+    }
+    var img = qual === 1 ? S.topoAP : S.topoLat;
+    if (!img) return null;
+    return { img: img, w: img.naturalWidth, h: img.naturalHeight, a: v.a, b: v.b, cx: v.cx, mm: v.mm };
   }
   function desenharTopograma() { desenharVista('vpScout', vistaTopo(1)); desenharVista('vpScout2', vistaTopo(2)); }
   function desenharVista(id, V) {
@@ -480,7 +515,7 @@
     var msg = $(id === 'vpScout' ? 'msgScout1' : 'msgScout2');
     if (!V) {
       var g0 = c.getContext('2d'); g0.clearRect(0, 0, c.width, c.height);
-      if (msg) msg.textContent = (id === 'vpScout2' && S.regiao && !TOPO2[S.regiao.id]) ? 'Esta região tem só um topograma real. Planeje no topograma ao lado.' : '';
+      if (msg) msg.textContent = S.regiao ? 'Carregando topograma…' : '';
       return;
     }
     if (msg) msg.textContent = '';
@@ -494,7 +529,7 @@
     var cx = V.cx, fovPx = S.fov / V.mm, xL = cx - fovPx / 2, xR = cx + fovPx / 2, ym = (y0 + y1) / 2;
     var lw = Math.max(1, w / 400), lwF = Math.max(2, w / 250);
     g.save();
-    g.translate(cx, ym); g.rotate((id === 'vpScout' ? 1 : 0) * S.gantry * Math.PI / 180); g.translate(-cx, -ym);
+    g.translate(cx, ym); g.rotate((id === 'vpScout2' ? 1 : 0) * S.gantry * Math.PI / 180); g.translate(-cx, -ym);
     g.fillStyle = 'rgba(255,210,63,0.22)';
     g.fillRect(xL, y0, fovPx, y1 - y0);
     var passo = S.p.espessura / ESCALA_MM;
@@ -507,7 +542,8 @@
     g.moveTo(xL - 8, y0); g.lineTo(xR + 8, y0); g.moveTo(xL - 8, y1); g.lineTo(xR + 8, y1); g.stroke();
     var fs = Math.max(10, Math.round(w / 45));
     g.fillStyle = '#ffd23f'; g.font = 'bold ' + fs + 'px monospace';
-    g.fillText('INÍCIO', xL, y0 - 4); g.fillText('FIM', xL, y1 + fs);
+    g.textAlign = 'right';
+    g.fillText('INÍCIO', xR - 4, y0 + fs + 2); g.fillText('FIM', xR - 4, y1 - 4);
     var sv = S.v2.serie;
     if (sv && sv.regiao === S.regiao.id && sv.imgs[S.v2.corte]) {
       var yc = Y(sv.imgs[S.v2.corte].y);
@@ -520,14 +556,13 @@
     var r = S.regiao;
     if (!r) return;
     var comp = (S.faixa.y1 - S.faixa.y0) * ESCALA_MM;
-    $('hudScoutTL').textContent = 'TOPOGRAMA\nGantry ' + S.gantry + '°';
-    $('hudScoutTR').textContent = 'Faixa ' + Math.round(comp) + ' mm\nInício ' + S.faixa.y0 + ' px · Fim ' + S.faixa.y1 + ' px';
+    // Painel 1 (AP) não gira; painel 2 (PERFIL) mostra a inclinação do gantry
+    $('hudScoutTL').textContent = 'TOPOGRAMA AP\nGantry 0°';
+    $('hudScoutTR').textContent = 'Faixa ' + Math.round(comp) + ' mm';
     $('hudScoutBL').textContent = 'FOV ' + S.fov + ' mm';
-    $('hudScoutTL').textContent = 'TOPOGRAMA ' + (TOPO1_NOME[r.id] || '') + '\nGantry ' + S.gantry + '°';
-    var t2 = TOPO2[r.id];
-    $('hudScout2TL').textContent = t2 ? 'TOPOGRAMA ' + t2.nome : 'TOPOGRAMA 2';
-    $('hudScout2TR').textContent = t2 ? 'Faixa ' + Math.round(comp) + ' mm' : '';
-    $('hudScout2BL').textContent = t2 ? 'FOV ' + S.fov + ' mm' : '';
+    $('hudScout2TL').textContent = 'TOPOGRAMA PERFIL\nGantry ' + S.gantry + '°';
+    $('hudScout2TR').textContent = 'Faixa ' + Math.round(comp) + ' mm';
+    $('hudScout2BL').textContent = 'FOV ' + S.fov + ' mm';
   }
 
   // Arraste das linhas e da faixa com mouse e toque, nos dois topogramas
