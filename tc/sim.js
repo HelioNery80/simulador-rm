@@ -93,7 +93,8 @@
     return Math.sqrt(refMas / masEf) *
       Math.pow(120 / p.kv, 1.25) *
       Math.sqrt(5 / p.espessura) *
-      fator;
+      fator *
+      ((PORTES[p.porte] || PORTES.medio).ruido);
   }
 
   // ---------------------------------------------------------------------------
@@ -285,7 +286,62 @@
   // API pública
   // ---------------------------------------------------------------------------
 
+  // ---------------------------------------------------------------------------
+  // Porte do paciente, dose no paciente e níveis de referência (didático)
+  // ---------------------------------------------------------------------------
+
+  // Porte do paciente. ssdeCorpo/ssdeCabeca: fator SSDE/CTDIvol (aprox. AAPM 204/293);
+  // ruido: fator de ruído pela atenuação do corpo (paciente maior = mais ruído);
+  // ef: multiplicador da dose efetiva (crianças são mais radiossensíveis).
+  var PORTES = {
+    crianca: { nome: 'Criança (~5 anos)', ssdeCorpo: 2.0, ssdeCabeca: 1.3, ruido: 0.6, ef: 2.0, drl: 0.5 },
+    pequeno: { nome: 'Adulto pequeno / magro', ssdeCorpo: 1.6, ssdeCabeca: 1.1, ruido: 0.8, ef: 1.0, drl: 0.8 },
+    medio: { nome: 'Adulto médio', ssdeCorpo: 1.3, ssdeCabeca: 1.0, ruido: 1.0, ef: 1.0, drl: 1.0 },
+    grande: { nome: 'Adulto grande / obeso', ssdeCorpo: 1.05, ssdeCabeca: 0.95, ruido: 1.5, ef: 1.0, drl: 1.4 }
+  };
+
+  // Por região: k = fator de dose efetiva (mSv por mGy·cm, ICRP 103, adulto) e
+  // drl = CTDIvol de referência (mGy) para adulto médio — valores típicos de níveis
+  // de referência diagnóstica, usados aqui só como limite didático de "dose máxima".
+  var REGIAO_DOSE = {
+    cranio: { k: 0.0021, drl: 60 }, face: { k: 0.0021, drl: 25 }, pescoco: { k: 0.0059, drl: 25 },
+    cervical: { k: 0.0059, drl: 25 }, ombro: { k: 0.0059, drl: 15 }, toracica: { k: 0.014, drl: 20 },
+    tap: { k: 0.015, drl: 15 }, lombar: { k: 0.015, drl: 25 }, punho: { k: 0.0004, drl: 6 },
+    joelho: { k: 0.0004, drl: 8 }, pe: { k: 0.0004, drl: 6 }, corpo: { k: 0.015, drl: 15 }
+  };
+
+  // Ruído máximo aceitável (relativo à referência) para cada região: abaixo disso,
+  // menos dose ainda dá imagem diagnóstica; acima, a imagem fica granulada demais.
+  var RUIDO_ALVO = 1.15;
+
+  // Relatório de dose: emissão (CTDIvol, DLP, taxa), dose no paciente (SSDE,
+  // dose efetiva), limite de referência e a menor dose que mantém o ruído alvo.
+  function relatorio(p, regiaoId) {
+    var po = PORTES[p.porte] || PORTES.medio;
+    var rg = REGIAO_DOSE[regiaoId] || { k: 0.015, drl: 15 };
+    var d = dose(p);
+    var r = ruidoRel(p);
+    var ssde = d.ctdi * (p.cabeca ? po.ssdeCabeca : po.ssdeCorpo);
+    var efetiva = d.dlp * rg.k * po.ef;
+    var drl = rg.drl * po.drl;
+    // Ruído ∝ 1/√dose: dose que dá exatamente o ruído alvo.
+    var fatorMin = Math.pow(r / RUIDO_ALVO, 2);
+    var ctdiMin = d.ctdi * fatorMin;
+    var masMin = p.mas * fatorMin;
+    return {
+      ctdi: d.ctdi, dlp: d.dlp, tempo: d.tempo,
+      taxa: d.ctdi / Math.max(d.tempo, 0.001),      // mGy/s de emissão
+      ssde: ssde, efetiva: efetiva,
+      drl: drl, ruido: r, ruidoAlvo: RUIDO_ALVO,
+      ctdiMin: ctdiMin, masMin: masMin,
+      economia: 1 - fatorMin                         // fração de dose que dá para poupar (<0: falta dose)
+    };
+  }
+
   var SimTC = {
+    PORTES: PORTES,
+    REGIAO_DOSE: REGIAO_DOSE,
+    relatorio: relatorio,
     KERNELS: KERNELS,
     WINDOWS: WINDOWS,
     REF: REF,

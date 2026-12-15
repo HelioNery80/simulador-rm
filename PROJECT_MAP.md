@@ -14,8 +14,8 @@
 
 ## tc/ — Simulador TC (tomografia)
 - `tc/index.html` — página única (CSS do tema do Simulador RM embutido).
-- `tc/app.js` — interface: regiões, exame/fase, dois topogramas (AP e PERFIL, tabela TOPOS com alinhamento a·y+b) com a mesma faixa arrastável, janelas Aquisição/Comparação, parâmetros, dose ao vivo, botão Adquirir.
-- `tc/sim.js` — física didática (window.SimTC): dose CTDIvol/DLP/tempo, ruído relativo, processar (espessura, kernel, ruído), janelas.
+- `tc/app.js` — interface: regiões, exame/fase, dois topogramas (AP e PERFIL, tabela TOPOS com alinhamento a·y+b) com a mesma faixa arrastável, janelas Aquisição/Comparação, parâmetros, dose ao vivo, barra de nível de radiação + gráfico dose × ruído, botão Adquirir.
+- `tc/sim.js` — física didática (window.SimTC): dose CTDIvol/DLP/tempo, porte do paciente, relatório de exposição (SSDE, dose efetiva, máximo de referência, mínimo útil pelo ruído), ruído relativo, processar (espessura, kernel, ruído), janelas.
 - `tc/app-config.js`, `tc/premium-web.js` — Premium (RevenueCat/Paddle; chaves REPLACE_TC_* até criar o projeto de cobrança).
 - `tc/sw.js`, `tc/manifest.webmanifest` — PWA.
 - `tc/data/catalog.json` + `tc/data/<região>/*.jpg` — imagens reais extraídas do Posicionamento em TC.

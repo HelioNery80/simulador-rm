@@ -93,7 +93,7 @@
     exame: null,           // chave de exams, ou null
     fase: 0,               // índice da fase
     p: { kv: 120, mas: 200, modulacao: false, pitch: 1, colimacao: 40, rotacao: 0.5,
-         espessura: 5, kernel: 'padrao', cabeca: false },
+         espessura: 5, kernel: 'padrao', cabeca: false, porte: 'medio' },
     fov: 350,              // mm
     gantry: 0,             // graus
     faixa: { y0: 0, y1: 0 }, // início e fim da varredura, em pixels do topograma
@@ -342,6 +342,7 @@
     preencher('selRot', OPCOES.rotacao.map(function (v) { return [String(v), espLabel(v).replace(' mm', ' s')]; }));
     preencher('selEsp', OPCOES.espessura.map(function (v) { return [String(v), espLabel(v)]; }));
     preencher('selKernel', Object.keys(SimTC.KERNELS).map(function (k) { return [k, nomeKernel(k)]; }));
+    if ($('selPorte')) { preencher('selPorte', Object.keys(SimTC.PORTES).map(function (k) { return [k, SimTC.PORTES[k].nome]; })); $('selPorte').value = S.p.porte; }
     var janelas = ['original'].concat(Object.keys(SimTC.WINDOWS)).map(function (k) { return [k, nomeJanela(k)]; });
     preencher('selJanAq', janelas);
     preencher('selJanCmp', janelas);
@@ -396,7 +397,8 @@
       espessura: S.p.espessura,
       kernel: S.p.kernel,
       comprimento: (f.y1 - f.y0) * ESCALA_MM,
-      cabeca: !!S.p.cabeca
+      cabeca: !!S.p.cabeca,
+      porte: S.p.porte
     };
   }
 
@@ -424,8 +426,10 @@
       ['selRot', 'rotacao', Number],
       ['selEsp', 'espessura', Number],
       ['selMod', 'modulacao', function (v) { return v === '1'; }],
-      ['selKernel', 'kernel', String]
+      ['selKernel', 'kernel', String],
+      ['selPorte', 'porte', String]
     ].forEach(function (par) {
+      if (!$(par[0])) return;
       $(par[0]).addEventListener('change', function (ev) {
         definir(par[1], par[2](ev.target.value));
       });
@@ -455,7 +459,66 @@
       $('rxTime').textContent = SimTC.fmt.tempo(d.tempo);
       $('fxgTempo').textContent = SimTC.fmt.tempo(d.tempo);
     }
+    atualizarExposicao(p);
   }
+
+  // Barra de nível de radiação, dose no paciente e gráfico dose × ruído.
+  function atualizarExposicao(p) {
+    if (!S.regiao || !SimTC.relatorio || !$('expFill')) return;
+    var R = SimTC.relatorio(p, S.regiao.id);
+    var escala = Math.max(R.drl * 1.5, R.ctdi * 1.1, 1);
+    var pct = function (v) { return clamp(v / escala * 100, 0, 100) + '%'; };
+    $('expAtual').style.left = pct(R.ctdi);
+    $('expMax').style.left = pct(R.drl);
+    $('expMin').style.left = pct(Math.min(R.ctdiMin, R.drl));
+    $('expFill').style.width = pct(R.ctdi);
+    var nivel = R.ctdi > R.drl ? 'bad' : (R.economia > 0.15 ? 'warn' : 'ok');
+    $('expFill').className = 'exp-fill ' + nivel;
+    $('expNivel').textContent = nivel === 'bad' ? 'ACIMA DO MÁXIMO' : (nivel === 'warn' ? 'DOSE ALTA PARA O RUÍDO' : 'DOSE ADEQUADA');
+    $('expNivel').className = 'exp-tag ' + nivel;
+    $('expCtdi').textContent = ptNum(R.ctdi, 1) + ' mGy';
+    $('expDrl').textContent = ptNum(R.drl, 1) + ' mGy';
+    $('expMinV').textContent = ptNum(R.ctdiMin, 1) + ' mGy';
+    $('expTaxa').textContent = ptNum(R.taxa, 1) + ' mGy/s';
+    $('expSsde').textContent = ptNum(R.ssde, 1) + ' mGy';
+    $('expEf').textContent = ptNum(R.efetiva, R.efetiva < 1 ? 2 : 1) + ' mSv';
+    var dica;
+    if (R.ctdi > R.drl) dica = 'Dose acima do nível de referência para este porte. Reduza o mAs (ou use modulação) para até ' + Math.round(p.mas * R.drl / R.ctdi) + ' mAs.';
+    else if (R.economia > 0.05) dica = 'Dá para usar ' + Math.round(R.masMin) + ' mAs (−' + Math.round(R.economia * 100) + '% de dose) mantendo o ruído em até ' + ptNum(R.ruidoAlvo, 2) + '×.';
+    else if (R.economia < -0.05) dica = 'A imagem vai sair granulada (ruído ' + ptNum(R.ruido, 2) + '×). Para ruído ' + ptNum(R.ruidoAlvo, 2) + '× use ~' + Math.round(R.masMin) + ' mAs' + (R.ctdiMin > R.drl ? ' — acima do máximo: prefira aumentar a espessura ou usar kernel mais mole.' : '.');
+    else dica = 'Parâmetros no ponto ótimo: menor dose com ruído aceitável.';
+    $('expDica').textContent = dica;
+    desenharGraficoDose(p, R);
+  }
+
+  function desenharGraficoDose(p, R) {
+    var c = $('expGraf'); if (!c) return;
+    var W = c.clientWidth || 300, H = 150, dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    var L = 34, B = 22, T = 8, Rr = 8, pw = W - L - Rr, ph = H - T - B;
+    var xMax = Math.max(R.drl * 1.5, R.ctdi * 1.2), yMax = 2.5;
+    var X = function (v) { return L + v / xMax * pw; }, Y = function (v) { return T + ph - Math.min(v, yMax) / yMax * ph; };
+    g.strokeStyle = 'rgba(55,230,255,.25)'; g.lineWidth = 1; g.strokeRect(L, T, pw, ph);
+    g.fillStyle = 'rgba(59,224,138,.10)'; g.fillRect(X(Math.min(R.ctdiMin, xMax)), T, Math.max(0, X(Math.min(R.drl, xMax)) - X(Math.min(R.ctdiMin, xMax))), ph);
+    g.fillStyle = 'rgba(255,107,107,.10)'; g.fillRect(X(R.drl), T, Math.max(0, L + pw - X(R.drl)), ph);
+    // Curva: ruído = ruídoAtual · √(CTDIatual / CTDI)
+    g.strokeStyle = '#37e6ff'; g.lineWidth = 2; g.beginPath();
+    for (var i = 1; i <= 80; i++) { var v = xMax * i / 80, n = R.ruido * Math.sqrt(R.ctdi / v); if (i === 1) g.moveTo(X(v), Y(n)); else g.lineTo(X(v), Y(n)); }
+    g.stroke();
+    g.setLineDash([4, 3]); g.lineWidth = 1;
+    g.strokeStyle = '#ffb347'; g.beginPath(); g.moveTo(L, Y(R.ruidoAlvo)); g.lineTo(L + pw, Y(R.ruidoAlvo)); g.stroke();
+    g.strokeStyle = '#ff6b6b'; g.beginPath(); g.moveTo(X(R.drl), T); g.lineTo(X(R.drl), T + ph); g.stroke();
+    g.setLineDash([]);
+    var ponto = function (x, y, cor) { g.fillStyle = cor; g.beginPath(); g.arc(x, y, 4.5, 0, 2 * Math.PI); g.fill(); };
+    if (R.ctdiMin <= xMax) ponto(X(R.ctdiMin), Y(R.ruidoAlvo), '#3be08a');
+    ponto(X(R.ctdi), Y(R.ruido), '#ffffff');
+    g.fillStyle = '#b8d2ea'; g.font = '10px monospace';
+    g.fillText('ruído', 2, T + 9); g.fillText('2×', 12, Y(2) + 3); g.fillText('1×', 12, Y(1) + 3);
+    g.fillText('CTDIvol (mGy) →', L + pw - 92, H - 6); g.fillText('0', L - 3, H - 6); g.fillText(String(Math.round(xMax)), L + pw - 14, T + ph + 11);
+    g.fillStyle = '#ff6b6b'; g.fillText('máx', Math.min(X(R.drl) + 3, L + pw - 22), T + 10);
+  }
+
 
   function atualizarTitulos() {
     var r = S.regiao;
@@ -872,7 +935,7 @@
         exame: S.exame,
         p: { kv: p.kv, mas: p.mas, modulacao: p.modulacao, pitch: p.pitch, colimacao: p.colimacao,
              rotacao: p.rotacao, espessura: p.espessura, kernel: p.kernel,
-             comprimento: p.comprimento, cabeca: p.cabeca },
+             comprimento: p.comprimento, cabeca: p.cabeca, porte: p.porte },
         imgs: imgs,
         srcJanela: JANELA_ORIGEM[r.id] || [40, 400],
         janela: 'original'

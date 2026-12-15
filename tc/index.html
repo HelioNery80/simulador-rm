@@ -182,6 +182,20 @@
   .dose-row b{font-family:var(--fx-font-mono);font-variant-numeric:tabular-nums;color:#fff;text-align:right;}
   .dose-row.dose-col{flex-direction:column;align-items:stretch;gap:4px;}
   .dose-row.dose-col b{text-align:left;}
+  .exp-box{margin:2px 0 10px;padding:8px;border:1px solid var(--fx-edge-soft);border-radius:3px;background:rgba(2,10,22,.55);}
+  .exp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:#b8d2ea;}
+  .exp-tag{font:700 10.5px var(--fx-font-mono);letter-spacing:.06em;padding:2px 6px;border-radius:2px;border:1px solid currentColor;}
+  .exp-tag.ok{color:var(--fx-ok);} .exp-tag.warn{color:var(--fx-warn);} .exp-tag.bad{color:var(--fx-bad);}
+  .exp-bar{position:relative;height:16px;border-radius:2px;background:linear-gradient(90deg,rgba(59,224,138,.25),rgba(255,179,71,.25) 60%,rgba(255,107,107,.3));border:1px solid var(--fx-edge-soft);margin:14px 0 18px;}
+  .exp-fill{position:absolute;left:0;top:0;bottom:0;transition:width .2s;} .exp-fill.ok{background:rgba(59,224,138,.6);} .exp-fill.warn{background:rgba(255,179,71,.65);} .exp-fill.bad{background:rgba(255,107,107,.7);}
+  .exp-mk{position:absolute;top:-5px;bottom:-5px;width:2px;transform:translateX(-1px);}
+  .exp-mk::after{position:absolute;left:50%;transform:translateX(-50%);font:600 9.5px var(--fx-font-mono);white-space:nowrap;}
+  .exp-mk.mx{background:var(--fx-bad);} .exp-mk.mx::after{content:"MÁX";top:-12px;color:var(--fx-bad);}
+  .exp-mk.mn{background:var(--fx-ok);} .exp-mk.mn::after{content:"MÍN ÚTIL";bottom:-12px;color:var(--fx-ok);}
+  .exp-mk.at{background:#fff;width:3px;box-shadow:0 0 6px #fff;}
+  .exp-graf{display:block;width:100%;height:150px;margin-top:6px;}
+  .exp-dica{font-size:11.5px;line-height:1.4;color:#e6f4ff;border-left:2px solid var(--fx-neon);padding:4px 8px;margin-top:6px;background:rgba(55,230,255,.06);}
+  .exp-leg{font-size:10px;color:#8fb0cc;margin-top:4px;}
   .fx-bar{position:relative;height:6px;margin-top:4px;border:1px solid rgba(63,224,208,.5);border-radius:3px;overflow:hidden;background:rgba(63,224,208,.12);}
   .fx-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1fb5a8,#3fe0d0);box-shadow:0 0 8px #3fe0d0;}
 
@@ -377,6 +391,20 @@
 
     <aside class="panel dose-panel" aria-labelledby="tPanelDose">
       <div class="panel-title" id="tPanelDose">Dose e tempo (ao vivo)</div>
+      <div class="dose-row"><span>Porte do paciente</span><select id="selPorte" aria-label="Porte do paciente"></select></div>
+      <div class="exp-box" aria-label="Nível de radiação e exposição do paciente">
+        <div class="exp-head"><span>NÍVEL DE RADIAÇÃO (CTDIvol) · branco = atual</span><span class="exp-tag ok" id="expNivel">--</span></div>
+        <div class="exp-bar" aria-hidden="true"><i class="exp-fill ok" id="expFill"></i><i class="exp-mk mn" id="expMin"></i><i class="exp-mk mx" id="expMax"></i><i class="exp-mk at" id="expAtual"></i></div>
+        <div class="dose-row"><span>Emitida (CTDIvol atual)</span><b id="expCtdi">--</b></div>
+        <div class="dose-row"><span>Máximo de referência (porte)</span><b id="expDrl">--</b></div>
+        <div class="dose-row"><span>Mínimo útil (ruído aceitável)</span><b id="expMinV">--</b></div>
+        <div class="dose-row"><span>Taxa de emissão</span><b id="expTaxa">--</b></div>
+        <div class="dose-row"><span>Dose no paciente (SSDE)</span><b id="expSsde">--</b></div>
+        <div class="dose-row"><span>Dose efetiva estimada</span><b id="expEf">--</b></div>
+        <canvas class="exp-graf" id="expGraf" role="img" aria-label="Gráfico dose versus ruído"></canvas>
+        <div class="exp-leg">Curva azul: ruído × dose · ponto branco: atual · verde: menor dose com ruído aceitável · linha vermelha: máximo · laranja: ruído alvo</div>
+        <div class="exp-dica" id="expDica"></div>
+      </div>
       <div class="dose-row"><span>CTDIvol</span><b id="dCtdi">--</b></div>
       <div class="dose-row"><span>DLP</span><b id="dDlp">--</b></div>
       <div class="dose-row"><span>Tempo de varredura</span><b id="dTempo">--</b></div>
@@ -392,7 +420,7 @@
 
   </div>
 
-  <footer class="foot">Imagens reais anonimizadas do Posicionamento em TC. Ruído, kernel e janelas são simulações didáticas sobre imagens de 8 bits; dose e tempo são estimativas, não valores do equipamento.</footer>
+  <footer class="foot">Imagens reais anonimizadas do Posicionamento em TC. Ruído, kernel e janelas são simulações didáticas sobre imagens de 8 bits; dose, SSDE, dose efetiva e níveis de referência são estimativas didáticas, não valores do equipamento.</footer>
 </div>
 
 <div id="fxStatus" role="status" aria-live="polite" aria-label="Barra de status">
