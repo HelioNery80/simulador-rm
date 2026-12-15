@@ -11,3 +11,12 @@
 - `app/volstore.js`, `app/vol/` — volumes/imagens de RM e importação DICOM.
 - `termos.html`, `privacidade.html`, `reembolso.html`, `suporte.html` — páginas legais.
 - Pagamento web em nova aba: `payLink` (Web Purchase Link do RevenueCat) em `app/app-config.js`; lógica em `app/premium-web.js`; placeholder = fluxo antigo.
+
+## tc/ — Simulador TC (tomografia)
+- `tc/index.html` — página única (CSS do tema do Simulador RM embutido).
+- `tc/app.js` — interface: regiões, exame/fase, topograma com faixa arrastável, janelas Aquisição/Comparação, parâmetros, dose ao vivo, botão Adquirir.
+- `tc/sim.js` — física didática (window.SimTC): dose CTDIvol/DLP/tempo, ruído relativo, processar (espessura, kernel, ruído), janelas.
+- `tc/app-config.js`, `tc/premium-web.js` — Premium (RevenueCat/Paddle; chaves REPLACE_TC_* até criar o projeto de cobrança).
+- `tc/sw.js`, `tc/manifest.webmanifest` — PWA.
+- `tc/data/catalog.json` + `tc/data/<região>/*.jpg` — imagens reais extraídas do Posicionamento em TC.
+- `tc/tools/extract_tc.py` — reextrai as imagens a partir de posicionamento-rm/tc/index.html.

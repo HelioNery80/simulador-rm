@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030710">
+<title>Simulador TC</title>
+<meta name="claude:search" content="Simulador TC, console de treinamento de tomografia computadorizada com topograma real, faixa de varredura arrastável e três janelas no tema azul-escuro. Ajusta kV, mAs, pitch, espessura e kernel, mostra CTDIvol, DLP e tempo, e adquire cortes reais com ruído simulado.">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --fx-font-ui:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,"Noto Sans",Arial,sans-serif;
+    --fx-font-mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",Menlo,monospace;
+    --fx-neon:#37e6ff; --fx-neon-rgb:55,230,255; --fx-accent-text:#7fe9ff;
+    --fx-glow:0 0 10px rgba(55,230,255,.28);
+    --fx-glass:rgba(12,26,46,.78);
+    --fx-edge:rgba(55,230,255,.38); --fx-edge-soft:rgba(55,230,255,.16);
+    --fx-ok:#3be08a; --fx-warn:#ffb347; --fx-bad:#ff6b6b;
+    --fx-radius:4px;
+    --fxg-bg:linear-gradient(180deg,rgba(8,18,34,.95),rgba(3,8,16,.98));
+    --fxg-ink:#e6f8ff; --fxg-mute:#93b4d2;
+  }
+  [hidden]{display:none !important;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--fx-font-ui); color:#e6f4ff; min-height:100vh;
+    background-color:#030710;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%,rgba(30,120,200,.35),transparent 70%),
+      linear-gradient(rgba(55,230,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(55,230,255,.045) 1px,transparent 1px),
+      linear-gradient(180deg,#050d1a,#030710);
+    background-size:auto,36px 36px,36px 36px,100% 100%;
+    background-attachment:fixed;
+    padding-bottom:40px;
+  }
+  button,select,input{font-family:inherit;}
+  .app{max-width:1360px;margin:0 auto;padding:10px 10px 20px;}
+
+  /* ---- Cabeçalho ---- */
+  .titlebar{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(90deg,rgba(24,92,140,.85),rgba(14,48,92,.85) 60%,rgba(10,30,62,.85));
+    border:1px solid var(--fx-edge);border-radius:var(--fx-radius);padding:7px 12px;margin-bottom:8px;
+  }
+  .tb-brand{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--fx-accent-text);}
+  .tb-title{font-size:14px;font-weight:600;color:#e9fbff;margin-top:2px;}
+  .tb-patient{display:flex;gap:8px;flex-wrap:wrap;}
+  .patient-chip{background:rgba(4,16,34,.55);border:1px solid var(--fx-edge-soft);border-left:2px solid var(--fx-neon);border-radius:3px;padding:4px 10px;font-size:11.5px;line-height:1.35;max-width:320px;}
+  .patient-chip b{color:#fff;font-size:12px;}
+  .tb-clock{font-family:var(--fx-font-mono);font-size:15px;font-variant-numeric:tabular-nums;color:#7fefff;background:rgba(2,10,22,.75);border:1px solid var(--fx-edge);padding:5px 10px;border-radius:3px;}
+
+  /* ---- Layout ---- */
+  .workspace{display:grid;grid-template-columns:240px minmax(0,1fr) 260px;gap:8px;align-items:start;}
+  .center{display:flex;flex-direction:column;gap:8px;min-width:0;}
+  @media (max-width:1199px){
+    .workspace{grid-template-columns:220px minmax(0,1fr);}
+    .dose-panel{grid-column:1 / -1;}
+  }
+  @media (max-width:899px){
+    .workspace{grid-template-columns:1fr;}
+    .viewports{grid-template-columns:1fr !important;}
+    .viewport{height:300px !important;}
+  }
+
+  /* ---- Painéis ---- */
+  .panel{
+    background:var(--fx-glass);border:1px solid var(--fx-edge);border-radius:var(--fx-radius);
+    padding:9px;position:relative;box-shadow:inset 0 0 22px -12px rgba(55,230,255,.25);
+  }
+  .panel-title{
+    background:linear-gradient(90deg,rgba(24,92,140,.85),rgba(14,48,92,.85) 60%,rgba(10,30,62,.85));
+    color:#e9fbff;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:700;
+    padding:5px 9px;margin:-9px -9px 9px;border-radius:var(--fx-radius) var(--fx-radius) 0 0;
+    border-bottom:1px solid var(--fx-edge);text-shadow:0 0 8px rgba(55,230,255,.45);
+  }
+  .sec{margin-top:10px;}
+  .sec-label{display:block;font-size:11px;font-weight:700;color:var(--fx-accent-text);margin-bottom:4px;letter-spacing:.04em;}
+  .sec-note{font-size:10.5px;color:#93aecf;margin-top:3px;}
+
+  /* ---- Controles ---- */
+  select,input[type=number]{
+    background:rgba(4,14,26,.75);color:#e8f4ff;border:1px solid var(--fx-edge);border-radius:2px;
+    min-height:32px;padding:4px 6px;font-size:12px;
+  }
+  select:hover,input:hover{border-color:var(--fx-neon);}
+  select:focus,input:focus{outline:none;border-color:var(--fx-neon);box-shadow:0 0 0 1px var(--fx-neon),0 0 10px rgba(55,230,255,.28);}
+  select option{background:#0b1a2e;color:#e8f4ff;}
+  select:disabled{opacity:.6;}
+  input[type=number]{width:72px;text-align:center;font-variant-numeric:tabular-nums;}
+  .btn{
+    background:linear-gradient(180deg,rgba(30,60,95,.85),rgba(10,24,42,.9));border:1px solid var(--fx-edge);
+    border-radius:3px;padding:8px 10px;font-size:12px;color:#e8f4ff;cursor:pointer;min-height:34px;
+    box-shadow:inset 0 1px 0 rgba(160,240,255,.1);transition:border-color .15s,box-shadow .15s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--fx-neon);box-shadow:var(--fx-glow),inset 0 1px 0 rgba(160,240,255,.14);}
+  .btn:disabled{opacity:.55;cursor:default;}
+  button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--fx-neon);outline-offset:2px;}
+
+  /* ---- Casos / regiões ---- */
+  .region-list{display:flex;flex-direction:column;gap:5px;}
+  .region-btn{
+    display:block;width:100%;text-align:left;background:rgba(10,24,42,.6);color:#e6f4ff;
+    border:1px solid var(--fx-edge-soft);border-radius:3px;padding:6px 8px;cursor:pointer;font-size:12px;font-weight:600;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .region-btn:hover{border-color:var(--fx-neon);}
+  .region-btn[aria-pressed="true"]{border-color:var(--fx-neon);box-shadow:var(--fx-glow);background:rgba(20,56,92,.85);}
+  .region-btn .sub{display:block;font-size:10.5px;font-weight:400;color:#93aecf;margin-top:2px;}
+
+  /* ---- Viewports ---- */
+  .viewports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .vp-col{display:flex;flex-direction:column;min-width:0;}
+  .viewport{
+    position:relative;background:#01050a;border:2px solid #1d3a60;border-radius:3px;
+    height:330px;overflow:hidden;
+  }
+  .viewport canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair;}
+  .vp-corner{
+    position:absolute;margin:0;font-family:var(--fx-font-mono);font-size:10px;line-height:1.35;color:#7fe8da;
+    text-shadow:0 0 2px #000;pointer-events:none;white-space:pre;font-variant-numeric:tabular-nums;
+  }
+  .vp-corner.tl{top:6px;left:8px;}
+  .vp-corner.tr{top:6px;right:8px;text-align:right;color:#7fefff;font-weight:700;}
+  .vp-corner.bl{bottom:6px;left:8px;color:#dff3ff;}
+  .vp-msg{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:16px;font-size:12px;color:#9fbfdc;pointer-events:none;
+  }
+  .vp-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:28px;height:44px;padding:0;
+    background:rgba(4,14,26,.7);border:1px solid var(--fx-edge);border-radius:3px;color:#cfefff;font-size:20px;cursor:pointer;
+  }
+  .vp-nav:hover{border-color:var(--fx-neon);box-shadow:var(--fx-glow);}
+  .vp-nav.left{left:4px;} .vp-nav.right{right:4px;}
+  .vp-caption{font-size:10.5px;color:#93aecf;margin-top:4px;min-height:28px;line-height:1.35;overflow:hidden;}
+  .vp-caption b{color:#dff6ff;}
+  .vp-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:#93aecf;}
+  .vp-row select{flex:1;min-width:0;font-size:11.5px;}
+
+  /* ---- Barra de prescrição ---- */
+  .rx-bar{
+    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:linear-gradient(90deg,rgba(8,28,48,.96),rgba(14,50,78,.92));border:1px solid var(--fx-edge);
+    border-radius:var(--fx-radius);padding:7px 10px;box-shadow:0 0 14px -6px rgba(55,230,255,.4),inset 0 1px 0 rgba(120,220,255,.2);
+  }
+  .rx-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#4fe6ff,transparent);opacity:.7;}
+  .rx-name{font-size:12px;font-weight:700;color:#dff6ff;letter-spacing:.3px;flex:1 1 220px;min-width:0;}
+  .rx-bar .btn{width:auto;flex:0 0 auto;min-width:150px;font-weight:700;}
+  .rx-time{
+    font-family:var(--fx-font-mono);font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:1px;
+    color:#7ff3ff;background:rgba(0,10,20,.7);border:1px solid rgba(79,230,255,.45);
+    text-shadow:0 0 8px rgba(79,230,255,.8);padding:2px 10px;border-radius:3px;
+  }
+  .rx-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(63,224,208,.1);}
+  .rx-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1fb5a8,#3fe0d0);box-shadow:0 0 10px #3fe0d0;}
+
+  /* ---- Parâmetros ---- */
+  .pgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;}
+  .pgroup{border:1px solid var(--fx-edge-soft);border-radius:3px;padding:8px 9px 4px;background:rgba(10,24,42,.6);}
+  .pgroup h3{
+    display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:#7fe8ff;
+  }
+  .pgroup h3::before{content:"";width:6px;height:6px;background:var(--fx-neon);box-shadow:0 0 8px var(--fx-neon);transform:rotate(45deg);flex:none;}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:12px;}
+  .field label{color:#c4dcf0;}
+  .field select{width:124px;}
+  .stepper{display:flex;align-items:center;gap:3px;}
+  .stepper button{
+    width:26px;height:30px;padding:0;background:rgba(28,58,99,.85);color:#bfefff;border:1px solid var(--fx-edge);
+    border-radius:3px;font-size:15px;line-height:1;cursor:pointer;
+  }
+  .stepper button:hover{border-color:var(--fx-neon);box-shadow:var(--fx-glow);}
+  .stepper input{width:64px;}
+
+  /* ---- Dose ---- */
+  .dose-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--fx-edge-soft);padding:6px 0;font-size:12px;}
+  .dose-row span{color:#b8d2ea;}
+  .dose-row b{font-family:var(--fx-font-mono);font-variant-numeric:tabular-nums;color:#fff;text-align:right;}
+  .dose-row.dose-col{flex-direction:column;align-items:stretch;gap:4px;}
+  .dose-row.dose-col b{text-align:left;}
+  .fx-bar{position:relative;height:6px;margin-top:4px;border:1px solid rgba(63,224,208,.5);border-radius:3px;overflow:hidden;background:rgba(63,224,208,.12);}
+  .fx-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#1fb5a8,#3fe0d0);box-shadow:0 0 8px #3fe0d0;}
+
+  .foot{font-size:11px;color:#8fb0cf;margin-top:12px;line-height:1.5;padding-top:10px;border-top:1px solid var(--fx-edge-soft);}
+
+  /* ---- Barra de status inferior ---- */
+  #fxStatus{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;height:28px;display:flex;align-items:stretch;overflow:hidden;white-space:nowrap;
+    font-family:var(--fx-font-mono);font-size:11px;background:var(--fxg-bg);color:var(--fxg-ink);
+    border-top:1px solid var(--fx-edge);box-shadow:0 -4px 16px rgba(0,0,0,.18);
+  }
+  .fxg-it{display:flex;align-items:center;gap:6px;padding:0 11px;border-left:1px solid var(--fx-edge-soft);min-width:0;}
+  .fxg-it:first-child{border-left:0;}
+  .fxg-k{color:var(--fxg-mute);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;}
+  .fxg-v{color:var(--fxg-ink);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+  .fxg-v.ok{color:var(--fx-ok);} .fxg-v.warn{color:var(--fx-warn);} .fxg-v.bad{color:var(--fx-bad);}
+  .fxg-msg{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;}
+  .fxg-state{font-weight:700;letter-spacing:.1em;}
+  .fxg-dot{width:8px;height:8px;border-radius:50%;background:var(--fx-ok);box-shadow:0 0 8px var(--fx-ok);flex:none;animation:fxBlink 2.4s ease-in-out infinite;}
+  body.fx-scanning .fxg-dot{background:var(--fx-warn);box-shadow:0 0 8px var(--fx-warn);animation-duration:.7s;}
+  @keyframes fxBlink{50%{opacity:.35;}}
+  @media (max-width:700px){
+    body{padding-bottom:64px;}
+    #fxStatus{height:auto;flex-wrap:wrap;}
+    .fxg-it{padding:5px 8px;}
+    .fxg-hide-sm{display:none;}
+    .fxg-msg{flex:1 0 100%;border-left:0;border-top:1px solid var(--fx-edge-soft);padding:4px 8px;white-space:normal;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important;} }
+</style>
+</head>
+<body class="dark-theme">
+<div class="app">
+
+  <header class="titlebar">
+    <div class="tb-left">
+      <div class="tb-brand">NERY SOLUTION MEDICAL</div>
+      <div class="tb-title">Tomografia — Console de Planejamento (Simulador de treinamento)</div>
+    </div>
+    <div class="tb-patient">
+      <div class="patient-chip"><b id="chipRegiao">—</b><br><span>Região</span></div>
+      <div class="patient-chip"><b id="chipExame">—</b><br><span id="chipFase">Exame</span></div>
+    </div>
+    <div class="tb-clock" id="clock">00:00:00</div>
+  </header>
+
+  <div class="workspace">
+
+    <section class="panel" aria-labelledby="tPanelCasos">
+      <div class="panel-title" id="tPanelCasos">Casos e região anatômica</div>
+      <div id="regionList" class="region-list" role="group" aria-label="Regiões anatômicas"></div>
+      <div class="sec">
+        <label class="sec-label" for="selExame">Exame</label>
+        <select id="selExame" aria-label="Exame" style="width:100%;"></select>
+        <div class="sec-note">A faixa do topograma assume o alcance do exame escolhido.</div>
+      </div>
+      <div class="sec" id="secFase" hidden>
+        <label class="sec-label" for="selFase">Fase</label>
+        <select id="selFase" aria-label="Fase" style="width:100%;"></select>
+      </div>
+    </section>
+
+    <div class="center">
+
+      <section class="panel" aria-labelledby="tPanelLoc">
+        <div class="panel-title" id="tPanelLoc">Localizador — topograma e três janelas</div>
+        <div class="viewports">
+
+          <div class="vp-col">
+            <div class="viewport">
+              <canvas id="vpScout" tabindex="0" role="img" aria-label="Topograma com a faixa de varredura. Arraste as linhas amarelas para ajustar início e fim."></canvas>
+              <pre class="vp-corner tl" id="hudScoutTL"></pre>
+              <pre class="vp-corner tr" id="hudScoutTR"></pre>
+              <pre class="vp-corner bl" id="hudScoutBL"></pre>
+            </div>
+          </div>
+
+          <div class="vp-col">
+            <div class="viewport">
+              <canvas id="vpAq" tabindex="0" role="img" aria-label="Série adquirida, corte atual. Use as setas, a roda do mouse ou arraste para trocar o corte."></canvas>
+              <div class="vp-msg" id="msgAq"></div>
+              <pre class="vp-corner tl" id="hudAqTL"></pre>
+              <pre class="vp-corner tr" id="hudAqTR"></pre>
+              <pre class="vp-corner bl" id="hudAqBL"></pre>
+              <button class="vp-nav left" id="navPrev" type="button" title="Corte anterior" aria-label="Corte anterior">‹</button>
+              <button class="vp-nav right" id="navNext" type="button" title="Próximo corte" aria-label="Próximo corte">›</button>
+            </div>
+            <div class="vp-caption" id="capAq"></div>
+            <div class="vp-row">
+              <label for="selSerieAq">Série</label>
+              <select id="selSerieAq" aria-label="Série adquirida exibida na janela de aquisição"></select>
+            </div>
+            <div class="vp-row">
+              <label for="selJanAq">Janela</label>
+              <select id="selJanAq" aria-label="Janela de visualização da aquisição"></select>
+            </div>
+          </div>
+
+          <div class="vp-col">
+            <div class="viewport">
+              <canvas id="vpCmp" tabindex="0" role="img" aria-label="Série adquirida anterior, para comparação"></canvas>
+              <div class="vp-msg" id="msgCmp"></div>
+              <pre class="vp-corner tl" id="hudCmpTL"></pre>
+              <pre class="vp-corner tr" id="hudCmpTR"></pre>
+              <pre class="vp-corner bl" id="hudCmpBL"></pre>
+            </div>
+            <div class="vp-caption" id="capCmp"></div>
+            <div class="vp-row">
+              <label for="selJanCmp">Janela</label>
+              <select id="selJanCmp" aria-label="Janela de visualização da comparação"></select>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="rx-bar">
+        <span class="rx-name" id="rxName">TC HELICOIDAL</span>
+        <button class="btn" id="btnAdquirir" type="button" title="Adquirir uma série simulada com os parâmetros atuais" aria-label="Adquirir série">▶ Adquirir</button>
+        <span class="rx-time" id="rxTime" aria-label="Tempo de varredura">--</span>
+        <div class="rx-prog" aria-hidden="true"><i id="rxProg"></i></div>
+      </div>
+
+      <section class="panel" aria-labelledby="tPanelPar">
+        <div class="panel-title" id="tPanelPar">Parâmetros de aquisição</div>
+        <div class="pgroups">
+
+          <div class="pgroup">
+            <h3>Feixe</h3>
+            <div class="field"><label for="selKv">kV</label><select id="selKv" aria-label="Tensão do tubo (kV)"></select></div>
+            <div class="field">
+              <label for="inMas">mAs</label>
+              <div class="stepper">
+                <button type="button" data-campo="mas" data-delta="-10" title="Diminuir mAs" aria-label="Diminuir mAs">−</button>
+                <input type="number" id="inMas" min="20" max="600" step="10" aria-label="Corrente-tempo (mAs)">
+                <button type="button" data-campo="mas" data-delta="10" title="Aumentar mAs" aria-label="Aumentar mAs">+</button>
+              </div>
+            </div>
+            <div class="field"><label for="selMod">Modulação de dose</label><select id="selMod" aria-label="Modulação de dose"><option value="0">Não</option><option value="1">Sim</option></select></div>
+          </div>
+
+          <div class="pgroup">
+            <h3>Varredura helicoidal</h3>
+            <div class="field">
+              <label for="inPitch">Pitch</label>
+              <div class="stepper">
+                <button type="button" data-campo="pitch" data-delta="-0.05" title="Diminuir pitch" aria-label="Diminuir pitch">−</button>
+                <input type="number" id="inPitch" min="0.5" max="1.5" step="0.05" aria-label="Pitch">
+                <button type="button" data-campo="pitch" data-delta="0.05" title="Aumentar pitch" aria-label="Aumentar pitch">+</button>
+              </div>
+            </div>
+            <div class="field"><label for="selColim">Colimação</label><select id="selColim" aria-label="Colimação"></select></div>
+            <div class="field"><label for="selRot">Tempo de rotação</label><select id="selRot" aria-label="Tempo de rotação"></select></div>
+            <div class="field"><label for="selEsp">Espessura</label><select id="selEsp" aria-label="Espessura do corte"></select></div>
+          </div>
+
+          <div class="pgroup">
+            <h3>Reconstrução e geometria</h3>
+            <div class="field"><label for="selKernel">Kernel</label><select id="selKernel" aria-label="Kernel de reconstrução"></select></div>
+            <div class="field">
+              <label for="inFov">FOV</label>
+              <div class="stepper">
+                <button type="button" data-campo="fov" data-delta="-10" title="Diminuir FOV" aria-label="Diminuir FOV">−</button>
+                <input type="number" id="inFov" min="150" max="500" step="10" aria-label="Campo de visão (mm)">
+                <button type="button" data-campo="fov" data-delta="10" title="Aumentar FOV" aria-label="Aumentar FOV">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inGantry">Inclinação do gantry</label>
+              <div class="stepper">
+                <button type="button" data-campo="gantry" data-delta="-1" title="Inclinar menos" aria-label="Diminuir inclinação do gantry">−</button>
+                <input type="number" id="inGantry" min="-30" max="30" step="1" aria-label="Inclinação do gantry (graus)">
+                <button type="button" data-campo="gantry" data-delta="1" title="Inclinar mais" aria-label="Aumentar inclinação do gantry">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="panel dose-panel" aria-labelledby="tPanelDose">
+      <div class="panel-title" id="tPanelDose">Dose e tempo (ao vivo)</div>
+      <div class="dose-row"><span>CTDIvol</span><b id="dCtdi">--</b></div>
+      <div class="dose-row"><span>DLP</span><b id="dDlp">--</b></div>
+      <div class="dose-row"><span>Tempo de varredura</span><b id="dTempo">--</b></div>
+      <div class="dose-row"><span>Rotações</span><b id="dRot">--</b></div>
+      <div class="dose-row"><span>mAs efetivo</span><b id="dMas">--</b></div>
+      <div class="dose-row"><span>Comprimento da varredura</span><b id="dComp">--</b></div>
+      <div class="dose-row dose-col">
+        <span>Ruído relativo (1,00 = referência)</span>
+        <b id="dRuido">--</b>
+        <div class="fx-bar" aria-hidden="true"><i id="dRuidoBar"></i></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="foot">Imagens reais anonimizadas do Posicionamento em TC. Ruído, kernel e janelas são simulações didáticas sobre imagens de 8 bits; dose e tempo são estimativas, não valores do equipamento.</footer>
+</div>
+
+<div id="fxStatus" role="status" aria-live="polite" aria-label="Barra de status">
+  <div class="fxg-it"><span class="fxg-dot" aria-hidden="true"></span><span class="fxg-state" id="fxgState">PRONTO</span></div>
+  <div class="fxg-it"><span class="fxg-k">Séries</span><span class="fxg-v" id="fxgSeries">0</span></div>
+  <div class="fxg-it fxg-hide-sm"><span class="fxg-k">kV/mAs</span><span class="fxg-v" id="fxgKvmas">--</span></div>
+  <div class="fxg-it fxg-hide-sm"><span class="fxg-k">CTDIvol</span><span class="fxg-v" id="fxgCtdi">--</span></div>
+  <div class="fxg-it fxg-hide-sm"><span class="fxg-k">DLP</span><span class="fxg-v" id="fxgDlp">--</span></div>
+  <div class="fxg-it"><span class="fxg-k">TEMPO</span><span class="fxg-v" id="fxgTempo">--</span></div>
+  <div class="fxg-it fxg-msg"><span class="fxg-v" id="fxgMsg"></span></div>
+</div>
+
+<script src="app-config.js"></script>
+<script src="premium-web.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+<script>
+  if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    } catch (e) { /* ignora: o app funciona sem o service worker */ }
+  }
+</script>
+</body>
+</html>

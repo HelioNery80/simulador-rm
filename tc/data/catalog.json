@@ -1,0 +1,3552 @@
+{
+ "version": 1,
+ "regions": [
+  {
+   "id": "cranio",
+   "nome": "Crânio / Encéfalo",
+   "sub": "Axial com contraste · base do crânio ao vértex",
+   "scout": {
+    "file": "data/cranio/scout.jpg",
+    "w": 600,
+    "h": 585
+   },
+   "exams": {
+    "cranio": [
+     40,
+     400
+    ],
+    "angio_cerv": [
+     40,
+     585
+    ],
+    "temporais": [
+     240,
+     335
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": true,
+     "imgs": [
+      {
+       "file": "data/cranio/atlas_00.jpg",
+       "y": 375,
+       "t": "Base do crânio · maxila",
+       "st": "Seios maxilares, cavidade nasal, mastoides e côndilos da mandíbula.",
+       "tip": "O exame de crânio começa no forame magno, logo abaixo deste nível.",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_01.jpg",
+       "y": 360,
+       "t": "Base do crânio · maxila",
+       "st": "Seios maxilares, cavidade nasal, mastoides e côndilos da mandíbula.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_02.jpg",
+       "y": 345,
+       "t": "Fossa posterior",
+       "st": "Cerebelo, IV ventrículo, rochedos temporais e seio esfenoidal.",
+       "tip": "Os rochedos geram faixas escuras de endurecimento de feixe na fossa posterior; cortes finos e filtro adequado reduzem o artefato.",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_03.jpg",
+       "y": 330,
+       "t": "Fossa posterior",
+       "st": "Cerebelo, IV ventrículo, rochedos temporais e seio esfenoidal.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_04.jpg",
+       "y": 318,
+       "t": "Fossa posterior",
+       "st": "Cerebelo, IV ventrículo, rochedos temporais e seio esfenoidal.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_05.jpg",
+       "y": 305,
+       "t": "Rochedos e ápices orbitários",
+       "st": "Ápices das órbitas, seio esfenoidal, rochedos temporais, ponte e cerebelo.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_06.jpg",
+       "y": 293,
+       "t": "Rochedos e ápices orbitários",
+       "st": "Ápices das órbitas, seio esfenoidal, rochedos temporais, ponte e cerebelo.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_07.jpg",
+       "y": 280,
+       "t": "Rochedos e ápices orbitários",
+       "st": "Ápices das órbitas, seio esfenoidal, rochedos temporais, ponte e cerebelo.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_08.jpg",
+       "y": 268,
+       "t": "Sela túrcica",
+       "st": "Sela túrcica, lobos temporais, mesencéfalo e cisternas da base.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_09.jpg",
+       "y": 263,
+       "t": "Sela túrcica",
+       "st": "Sela túrcica, lobos temporais, mesencéfalo e cisternas da base.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_10.jpg",
+       "y": 259,
+       "t": "Sela túrcica",
+       "st": "Sela túrcica, lobos temporais, mesencéfalo e cisternas da base.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_11.jpg",
+       "y": 254,
+       "t": "Lobos temporais · mesencéfalo",
+       "st": "Mesencéfalo, cisterna ambiens, lobos temporais e frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_12.jpg",
+       "y": 249,
+       "t": "Lobos temporais · mesencéfalo",
+       "st": "Mesencéfalo, cisterna ambiens, lobos temporais e frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_13.jpg",
+       "y": 244,
+       "t": "Lobos temporais · mesencéfalo",
+       "st": "Mesencéfalo, cisterna ambiens, lobos temporais e frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_14.jpg",
+       "y": 240,
+       "t": "Polígono de Willis",
+       "st": "Cisterna suprasselar com as artérias do polígono contrastadas, mesencéfalo e lobos frontais.",
+       "tip": "O polígono de Willis fica na cisterna suprasselar: é o nível-chave da angio-TC intracraniana.",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_15.jpg",
+       "y": 235,
+       "t": "Polígono de Willis",
+       "st": "Cisterna suprasselar com as artérias do polígono contrastadas, mesencéfalo e lobos frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_16.jpg",
+       "y": 225,
+       "t": "Polígono de Willis",
+       "st": "Cisterna suprasselar com as artérias do polígono contrastadas, mesencéfalo e lobos frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_17.jpg",
+       "y": 215,
+       "t": "III ventrículo · núcleos da base",
+       "st": "III ventrículo, núcleos da base, cápsula interna e cornos frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_18.jpg",
+       "y": 205,
+       "t": "III ventrículo · núcleos da base",
+       "st": "III ventrículo, núcleos da base, cápsula interna e cornos frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_19.jpg",
+       "y": 195,
+       "t": "III ventrículo · núcleos da base",
+       "st": "III ventrículo, núcleos da base, cápsula interna e cornos frontais.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_20.jpg",
+       "y": 185,
+       "t": "Ventrículos laterais",
+       "st": "Corpos dos ventrículos laterais, tálamos e foice cerebral.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_21.jpg",
+       "y": 173,
+       "t": "Ventrículos laterais",
+       "st": "Corpos dos ventrículos laterais, tálamos e foice cerebral.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_22.jpg",
+       "y": 161,
+       "t": "Ventrículos laterais",
+       "st": "Corpos dos ventrículos laterais, tálamos e foice cerebral.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_23.jpg",
+       "y": 149,
+       "t": "Centro semioval",
+       "st": "Substância branca acima dos ventrículos, giros, sulcos e foice.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_24.jpg",
+       "y": 137,
+       "t": "Centro semioval",
+       "st": "Substância branca acima dos ventrículos, giros, sulcos e foice.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_25.jpg",
+       "y": 125,
+       "t": "Centro semioval",
+       "st": "Substância branca acima dos ventrículos, giros, sulcos e foice.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_26.jpg",
+       "y": 112,
+       "t": "Centro semioval",
+       "st": "Substância branca acima dos ventrículos, giros, sulcos e foice.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_27.jpg",
+       "y": 99,
+       "t": "Vértex",
+       "st": "Convexidade, calota craniana e seio sagital superior.",
+       "tip": "O exame termina no vértex: a calota inteira precisa estar incluída.",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_28.jpg",
+       "y": 86,
+       "t": "Vértex",
+       "st": "Convexidade, calota craniana e seio sagital superior.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_29.jpg",
+       "y": 74,
+       "t": "Vértex",
+       "st": "Convexidade, calota craniana e seio sagital superior.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_30.jpg",
+       "y": 61,
+       "t": "Vértex",
+       "st": "Convexidade, calota craniana e seio sagital superior.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      },
+      {
+       "file": "data/cranio/atlas_31.jpg",
+       "y": 48,
+       "t": "Vértex",
+       "st": "Convexidade, calota craniana e seio sagital superior.",
+       "tip": "",
+       "w": 446,
+       "h": 520
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "face",
+   "nome": "Seios da face · Face · Órbitas",
+   "sub": "Axial paralelo ao palato · pescoço alto à calota",
+   "scout": {
+    "file": "data/face/scout.jpg",
+    "w": 600,
+    "h": 644
+   },
+   "exams": {
+    "seios": [
+     235,
+     440
+    ],
+    "face": [
+     235,
+     600
+    ],
+    "orbitas": [
+     268,
+     340
+    ],
+    "dentascan": [
+     415,
+     560
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/face/atlas_00.jpg",
+       "y": 600,
+       "t": "Pescoço alto · C2–C3",
+       "st": "Vértebras cervicais altas, orofaringe e partes moles do pescoço.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_01.jpg",
+       "y": 583,
+       "t": "Pescoço alto · C2–C3",
+       "st": "Vértebras cervicais altas, orofaringe e partes moles do pescoço.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_02.jpg",
+       "y": 565,
+       "t": "Pescoço alto · C2–C3",
+       "st": "Vértebras cervicais altas, orofaringe e partes moles do pescoço.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_03.jpg",
+       "y": 548,
+       "t": "Mandíbula",
+       "st": "Corpo e sínfise da mandíbula, língua e orofaringe.",
+       "tip": "Limite inferior da TC de face.",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_04.jpg",
+       "y": 535,
+       "t": "Mandíbula",
+       "st": "Corpo e sínfise da mandíbula, língua e orofaringe.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_05.jpg",
+       "y": 522,
+       "t": "Mandíbula",
+       "st": "Corpo e sínfise da mandíbula, língua e orofaringe.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_06.jpg",
+       "y": 509,
+       "t": "Mandíbula",
+       "st": "Corpo e sínfise da mandíbula, língua e orofaringe.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_07.jpg",
+       "y": 496,
+       "t": "Arcada inferior",
+       "st": "Dentes inferiores, mandíbula e espaço parafaríngeo.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_08.jpg",
+       "y": 483,
+       "t": "Arcada inferior",
+       "st": "Dentes inferiores, mandíbula e espaço parafaríngeo.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_09.jpg",
+       "y": 470,
+       "t": "Arcada inferior",
+       "st": "Dentes inferiores, mandíbula e espaço parafaríngeo.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_10.jpg",
+       "y": 460,
+       "t": "Arcada inferior",
+       "st": "Dentes inferiores, mandíbula e espaço parafaríngeo.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_11.jpg",
+       "y": 450,
+       "t": "Arcada superior",
+       "st": "Dentes superiores e processo alveolar da maxila.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_12.jpg",
+       "y": 440,
+       "t": "Arcada superior",
+       "st": "Dentes superiores e processo alveolar da maxila.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_13.jpg",
+       "y": 430,
+       "t": "Palato duro",
+       "st": "Palato duro, rinofaringe, côndilos da mandíbula e mastoides.",
+       "tip": "O axial de seios e de face é planejado paralelo ao palato duro.",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_14.jpg",
+       "y": 420,
+       "t": "Palato duro",
+       "st": "Palato duro, rinofaringe, côndilos da mandíbula e mastoides.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_15.jpg",
+       "y": 410,
+       "t": "Seios maxilares",
+       "st": "Seios maxilares, cavidade nasal com cornetos e septo, zigomas e mastoides.",
+       "tip": "Seios com ar ficam pretos e as paredes são finas: use janela óssea (W 2000–3000).",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_16.jpg",
+       "y": 400,
+       "t": "Seios maxilares",
+       "st": "Seios maxilares, cavidade nasal com cornetos e septo, zigomas e mastoides.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_17.jpg",
+       "y": 390,
+       "t": "Seios maxilares",
+       "st": "Seios maxilares, cavidade nasal com cornetos e septo, zigomas e mastoides.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_18.jpg",
+       "y": 380,
+       "t": "Seios maxilares",
+       "st": "Seios maxilares, cavidade nasal com cornetos e septo, zigomas e mastoides.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_19.jpg",
+       "y": 366,
+       "t": "Seios maxilares altos · esfenoide",
+       "st": "Teto dos seios maxilares, seio esfenoidal, cornetos médios e rochedos.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_20.jpg",
+       "y": 351,
+       "t": "Seios maxilares altos · esfenoide",
+       "st": "Teto dos seios maxilares, seio esfenoidal, cornetos médios e rochedos.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_21.jpg",
+       "y": 336,
+       "t": "Seios maxilares altos · esfenoide",
+       "st": "Teto dos seios maxilares, seio esfenoidal, cornetos médios e rochedos.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_22.jpg",
+       "y": 322,
+       "t": "Órbitas · etmoide",
+       "st": "Globos oculares, nervos ópticos, células etmoidais e seio esfenoidal.",
+       "tip": "Para órbitas, o axial fica paralelo ao nervo óptico (plano neuro-ocular).",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_23.jpg",
+       "y": 309,
+       "t": "Órbitas · etmoide",
+       "st": "Globos oculares, nervos ópticos, células etmoidais e seio esfenoidal.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_24.jpg",
+       "y": 296,
+       "t": "Órbitas · etmoide",
+       "st": "Globos oculares, nervos ópticos, células etmoidais e seio esfenoidal.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_25.jpg",
+       "y": 282,
+       "t": "Teto das órbitas",
+       "st": "Teto orbitário, células etmoidais superiores e lobos frontais.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_26.jpg",
+       "y": 269,
+       "t": "Teto das órbitas",
+       "st": "Teto orbitário, células etmoidais superiores e lobos frontais.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_27.jpg",
+       "y": 255,
+       "t": "Seio frontal",
+       "st": "Seios frontais e lobos frontais.",
+       "tip": "O seio frontal é o limite superior da TC de seios da face.",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_28.jpg",
+       "y": 245,
+       "t": "Seio frontal",
+       "st": "Seios frontais e lobos frontais.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_29.jpg",
+       "y": 235,
+       "t": "Seio frontal",
+       "st": "Seios frontais e lobos frontais.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_30.jpg",
+       "y": 225,
+       "t": "Seio frontal",
+       "st": "Seios frontais e lobos frontais.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_31.jpg",
+       "y": 211,
+       "t": "Calota",
+       "st": "Calota craniana acima dos seios.",
+       "tip": "Acima do seio frontal: fora da TC de seios e de face.",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_32.jpg",
+       "y": 198,
+       "t": "Calota",
+       "st": "Calota craniana acima dos seios.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_33.jpg",
+       "y": 184,
+       "t": "Calota",
+       "st": "Calota craniana acima dos seios.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      },
+      {
+       "file": "data/face/atlas_34.jpg",
+       "y": 170,
+       "t": "Calota",
+       "st": "Calota craniana acima dos seios.",
+       "tip": "",
+       "w": 480,
+       "h": 454
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pescoco",
+   "nome": "Pescoço",
+   "sub": "Axial com contraste · arco aórtico à base do crânio",
+   "scout": {
+    "file": "data/pescoco/scout.jpg",
+    "w": 500,
+    "h": 429
+   },
+   "exams": {
+    "pescoco": [
+     100,
+     410
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": true,
+     "imgs": [
+      {
+       "file": "data/pescoco/atlas_00.jpg",
+       "y": 410,
+       "t": "Arco aórtico",
+       "st": "Arco aórtico, traqueia, esôfago e ápices pulmonares.",
+       "tip": "O pescoço vai do arco aórtico à base do crânio.",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_01.jpg",
+       "y": 395,
+       "t": "Arco aórtico",
+       "st": "Arco aórtico, traqueia, esôfago e ápices pulmonares.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_02.jpg",
+       "y": 380,
+       "t": "Vasos supra-aórticos",
+       "st": "Troncos supra-aórticos, clavículas, traqueia e tireoide inferior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_03.jpg",
+       "y": 360,
+       "t": "Vasos supra-aórticos",
+       "st": "Troncos supra-aórticos, clavículas, traqueia e tireoide inferior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_04.jpg",
+       "y": 340,
+       "t": "Tireoide",
+       "st": "Lobos da tireoide, traqueia, carótidas comuns e jugulares.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_05.jpg",
+       "y": 310,
+       "t": "Tireoide",
+       "st": "Lobos da tireoide, traqueia, carótidas comuns e jugulares.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_06.jpg",
+       "y": 280,
+       "t": "Laringe",
+       "st": "Laringe, carótidas, jugulares e vértebras cervicais.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_07.jpg",
+       "y": 250,
+       "t": "Laringe",
+       "st": "Laringe, carótidas, jugulares e vértebras cervicais.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_08.jpg",
+       "y": 215,
+       "t": "Mandíbula · orofaringe",
+       "st": "Mandíbula, orofaringe, glândulas submandibulares e C2.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_09.jpg",
+       "y": 185,
+       "t": "Mandíbula · orofaringe",
+       "st": "Mandíbula, orofaringe, glândulas submandibulares e C2.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_10.jpg",
+       "y": 160,
+       "t": "Maxila · C1",
+       "st": "Maxila, rinofaringe e atlas (C1).",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_11.jpg",
+       "y": 125,
+       "t": "Base do crânio",
+       "st": "Base do crânio, mastoides e fossa posterior.",
+       "tip": "Acima daqui é crânio: fim do pescoço.",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_12.jpg",
+       "y": 100,
+       "t": "Base do crânio",
+       "st": "Base do crânio, mastoides e fossa posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_13.jpg",
+       "y": 75,
+       "t": "Base do crânio",
+       "st": "Base do crânio, mastoides e fossa posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_14.jpg",
+       "y": 52,
+       "t": "Base do crânio",
+       "st": "Base do crânio, mastoides e fossa posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      },
+      {
+       "file": "data/pescoco/atlas_15.jpg",
+       "y": 30,
+       "t": "Base do crânio",
+       "st": "Base do crânio, mastoides e fossa posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 412
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cervical",
+   "nome": "Coluna cervical",
+   "sub": "Axial · forame magno a T3",
+   "scout": {
+    "file": "data/cervical/scout.jpg",
+    "w": 370,
+    "h": 500
+   },
+   "exams": {
+    "col_cerv": [
+     20,
+     470
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/cervical/atlas_00.jpg",
+       "y": 5,
+       "t": "Fossa posterior",
+       "st": "Cerebelo e base do crânio, acima do forame magno.",
+       "tip": "A coluna cervical começa no clivo/forame magno.",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_01.jpg",
+       "y": 17,
+       "t": "Fossa posterior",
+       "st": "Cerebelo e base do crânio, acima do forame magno.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_02.jpg",
+       "y": 28,
+       "t": "Fossa posterior",
+       "st": "Cerebelo e base do crânio, acima do forame magno.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_03.jpg",
+       "y": 40,
+       "t": "Forame magno · C1",
+       "st": "Atlas (C1), côndilos occipitais e medula.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_04.jpg",
+       "y": 60,
+       "t": "Forame magno · C1",
+       "st": "Atlas (C1), côndilos occipitais e medula.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_05.jpg",
+       "y": 80,
+       "t": "Áxis (C2)",
+       "st": "Odontoide e corpo de C2, articulações atlantoaxiais.",
+       "tip": "Odontoide centralizado entre as massas laterais do atlas.",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_06.jpg",
+       "y": 100,
+       "t": "Áxis (C2)",
+       "st": "Odontoide e corpo de C2, articulações atlantoaxiais.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_07.jpg",
+       "y": 123,
+       "t": "Áxis (C2)",
+       "st": "Odontoide e corpo de C2, articulações atlantoaxiais.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_08.jpg",
+       "y": 147,
+       "t": "C3",
+       "st": "Corpo vertebral, forames transversos e medula.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_09.jpg",
+       "y": 170,
+       "t": "C3",
+       "st": "Corpo vertebral, forames transversos e medula.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_10.jpg",
+       "y": 190,
+       "t": "C3",
+       "st": "Corpo vertebral, forames transversos e medula.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_11.jpg",
+       "y": 210,
+       "t": "C4",
+       "st": "Corpo de C4, laringe à frente e musculatura posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_12.jpg",
+       "y": 230,
+       "t": "C4",
+       "st": "Corpo de C4, laringe à frente e musculatura posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_13.jpg",
+       "y": 250,
+       "t": "C4",
+       "st": "Corpo de C4, laringe à frente e musculatura posterior.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_14.jpg",
+       "y": 270,
+       "t": "C5",
+       "st": "Corpo de C5, forames neurais e laringe.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_15.jpg",
+       "y": 290,
+       "t": "C5",
+       "st": "Corpo de C5, forames neurais e laringe.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_16.jpg",
+       "y": 307,
+       "t": "C5",
+       "st": "Corpo de C5, forames neurais e laringe.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_17.jpg",
+       "y": 323,
+       "t": "C6",
+       "st": "Corpo de C6, tireoide e traqueia.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_18.jpg",
+       "y": 340,
+       "t": "C6",
+       "st": "Corpo de C6, tireoide e traqueia.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_19.jpg",
+       "y": 357,
+       "t": "C6",
+       "st": "Corpo de C6, tireoide e traqueia.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_20.jpg",
+       "y": 373,
+       "t": "C7",
+       "st": "C7 com processo espinhoso longo (vértebra proeminente) e ombros.",
+       "tip": "Os ombros causam artefato aqui: abaixe-os puxando os braços.",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_21.jpg",
+       "y": 390,
+       "t": "C7",
+       "st": "C7 com processo espinhoso longo (vértebra proeminente) e ombros.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_22.jpg",
+       "y": 410,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "Fim da coluna cervical (T1/T2).",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_23.jpg",
+       "y": 430,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_24.jpg",
+       "y": 446,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_25.jpg",
+       "y": 462,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_26.jpg",
+       "y": 479,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      },
+      {
+       "file": "data/cervical/atlas_27.jpg",
+       "y": 495,
+       "t": "T1 · T2",
+       "st": "Transição cervicotorácica, ápices pulmonares e clavículas.",
+       "tip": "",
+       "w": 480,
+       "h": 482
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ombro",
+   "nome": "Ombro",
+   "sub": "Axial · acima da acromioclavicular à diáfise umeral",
+   "scout": {
+    "file": "data/ombro/scout.jpg",
+    "w": 453,
+    "h": 332
+   },
+   "exams": {
+    "ombro": [
+     80,
+     300
+    ],
+    "artro_aber": [
+     100,
+     260
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/ombro/atlas_00.jpg",
+       "y": 80,
+       "t": "Acima do ombro",
+       "st": "Trapézio e topo do acrômio.",
+       "tip": "O axial começa acima da articulação acromioclavicular.",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_01.jpg",
+       "y": 87,
+       "t": "Acima do ombro",
+       "st": "Trapézio e topo do acrômio.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_02.jpg",
+       "y": 93,
+       "t": "Clavícula · acromioclavicular",
+       "st": "Clavícula, acrômio e articulação acromioclavicular.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_03.jpg",
+       "y": 100,
+       "t": "Clavícula · acromioclavicular",
+       "st": "Clavícula, acrômio e articulação acromioclavicular.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_04.jpg",
+       "y": 104,
+       "t": "Clavícula · acromioclavicular",
+       "st": "Clavícula, acrômio e articulação acromioclavicular.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_05.jpg",
+       "y": 109,
+       "t": "Espinha da escápula · coracoide",
+       "st": "Espinha da escápula, processo coracoide e músculo supraespinal.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_06.jpg",
+       "y": 114,
+       "t": "Espinha da escápula · coracoide",
+       "st": "Espinha da escápula, processo coracoide e músculo supraespinal.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_07.jpg",
+       "y": 118,
+       "t": "Espinha da escápula · coracoide",
+       "st": "Espinha da escápula, processo coracoide e músculo supraespinal.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_08.jpg",
+       "y": 124,
+       "t": "Espinha da escápula · coracoide",
+       "st": "Espinha da escápula, processo coracoide e músculo supraespinal.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_09.jpg",
+       "y": 129,
+       "t": "Cabeça do úmero",
+       "st": "Topo da cabeça umeral, acrômio e glenoide superior.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_10.jpg",
+       "y": 135,
+       "t": "Cabeça do úmero",
+       "st": "Topo da cabeça umeral, acrômio e glenoide superior.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_11.jpg",
+       "y": 141,
+       "t": "Cabeça do úmero",
+       "st": "Topo da cabeça umeral, acrômio e glenoide superior.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_12.jpg",
+       "y": 148,
+       "t": "Glenoide",
+       "st": "Glenoide, cabeça umeral, lábio e tendão da cabeça longa do bíceps.",
+       "tip": "Neste nível se planejam o coronal oblíquo (paralelo ao supraespinal) e o sagital (paralelo à glenoide).",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_13.jpg",
+       "y": 154,
+       "t": "Glenoide",
+       "st": "Glenoide, cabeça umeral, lábio e tendão da cabeça longa do bíceps.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_14.jpg",
+       "y": 160,
+       "t": "Glenoide",
+       "st": "Glenoide, cabeça umeral, lábio e tendão da cabeça longa do bíceps.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_15.jpg",
+       "y": 168,
+       "t": "Glenoide",
+       "st": "Glenoide, cabeça umeral, lábio e tendão da cabeça longa do bíceps.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_16.jpg",
+       "y": 176,
+       "t": "Glenoide inferior · colo",
+       "st": "Glenoide inferior, colos anatômico e cirúrgico do úmero e corpo da escápula.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_17.jpg",
+       "y": 184,
+       "t": "Glenoide inferior · colo",
+       "st": "Glenoide inferior, colos anatômico e cirúrgico do úmero e corpo da escápula.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_18.jpg",
+       "y": 192,
+       "t": "Glenoide inferior · colo",
+       "st": "Glenoide inferior, colos anatômico e cirúrgico do úmero e corpo da escápula.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_19.jpg",
+       "y": 200,
+       "t": "Glenoide inferior · colo",
+       "st": "Glenoide inferior, colos anatômico e cirúrgico do úmero e corpo da escápula.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_20.jpg",
+       "y": 208,
+       "t": "Úmero proximal",
+       "st": "Diáfise proximal do úmero, corpo da escápula e axila.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_21.jpg",
+       "y": 216,
+       "t": "Úmero proximal",
+       "st": "Diáfise proximal do úmero, corpo da escápula e axila.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_22.jpg",
+       "y": 224,
+       "t": "Úmero proximal",
+       "st": "Diáfise proximal do úmero, corpo da escápula e axila.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_23.jpg",
+       "y": 232,
+       "t": "Úmero proximal",
+       "st": "Diáfise proximal do úmero, corpo da escápula e axila.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_24.jpg",
+       "y": 240,
+       "t": "Úmero proximal",
+       "st": "Diáfise proximal do úmero, corpo da escápula e axila.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_25.jpg",
+       "y": 248,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "O axial termina abaixo do colo cirúrgico, já na diáfise.",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_26.jpg",
+       "y": 257,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_27.jpg",
+       "y": 265,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_28.jpg",
+       "y": 273,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_29.jpg",
+       "y": 282,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      },
+      {
+       "file": "data/ombro/atlas_30.jpg",
+       "y": 290,
+       "t": "Diáfise umeral",
+       "st": "Diáfise do úmero e músculo deltoide.",
+       "tip": "",
+       "w": 463,
+       "h": 409
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toracica",
+   "nome": "Coluna torácica",
+   "sub": "Axial · C7 a T11",
+   "scout": {
+    "file": "data/toracica/scout.jpg",
+    "w": 325,
+    "h": 352
+   },
+   "exams": {
+    "col_tor": [
+     10,
+     345
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/toracica/atlas_00.jpg",
+       "y": 20,
+       "t": "C7 · T1",
+       "st": "Tireoide, traqueia e transição cervicotorácica.",
+       "tip": "A coluna torácica começa em C7.",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_01.jpg",
+       "y": 30,
+       "t": "C7 · T1",
+       "st": "Tireoide, traqueia e transição cervicotorácica.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_02.jpg",
+       "y": 40,
+       "t": "C7 · T1",
+       "st": "Tireoide, traqueia e transição cervicotorácica.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_03.jpg",
+       "y": 50,
+       "t": "T2 · ápices",
+       "st": "Ápices pulmonares, clavículas e escápulas.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_04.jpg",
+       "y": 60,
+       "t": "T2 · ápices",
+       "st": "Ápices pulmonares, clavículas e escápulas.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_05.jpg",
+       "y": 72,
+       "t": "T2 · ápices",
+       "st": "Ápices pulmonares, clavículas e escápulas.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_06.jpg",
+       "y": 83,
+       "t": "T3–T4 · esterno",
+       "st": "Manúbrio, vasos da base, traqueia e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_07.jpg",
+       "y": 95,
+       "t": "T3–T4 · esterno",
+       "st": "Manúbrio, vasos da base, traqueia e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_08.jpg",
+       "y": 107,
+       "t": "T3–T4 · esterno",
+       "st": "Manúbrio, vasos da base, traqueia e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_09.jpg",
+       "y": 118,
+       "t": "T5 · carina",
+       "st": "Divisão da traqueia, aorta ascendente e descendente.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_10.jpg",
+       "y": 130,
+       "t": "T5 · carina",
+       "st": "Divisão da traqueia, aorta ascendente e descendente.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_11.jpg",
+       "y": 145,
+       "t": "T5 · carina",
+       "st": "Divisão da traqueia, aorta ascendente e descendente.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_12.jpg",
+       "y": 160,
+       "t": "T5 · carina",
+       "st": "Divisão da traqueia, aorta ascendente e descendente.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_13.jpg",
+       "y": 173,
+       "t": "T6–T7 · coração",
+       "st": "Coração, aorta descendente e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_14.jpg",
+       "y": 187,
+       "t": "T6–T7 · coração",
+       "st": "Coração, aorta descendente e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_15.jpg",
+       "y": 200,
+       "t": "T6–T7 · coração",
+       "st": "Coração, aorta descendente e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_16.jpg",
+       "y": 215,
+       "t": "T6–T7 · coração",
+       "st": "Coração, aorta descendente e esôfago.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_17.jpg",
+       "y": 230,
+       "t": "T8–T9",
+       "st": "Base do coração, aorta descendente e cúpula hepática.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_18.jpg",
+       "y": 245,
+       "t": "T8–T9",
+       "st": "Base do coração, aorta descendente e cúpula hepática.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_19.jpg",
+       "y": 260,
+       "t": "T8–T9",
+       "st": "Base do coração, aorta descendente e cúpula hepática.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_20.jpg",
+       "y": 275,
+       "t": "T10–T11 · fígado",
+       "st": "Fígado, estômago e pilares do diafragma.",
+       "tip": "Fim da coluna torácica (T12/L1).",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_21.jpg",
+       "y": 290,
+       "t": "T10–T11 · fígado",
+       "st": "Fígado, estômago e pilares do diafragma.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_22.jpg",
+       "y": 305,
+       "t": "T10–T11 · fígado",
+       "st": "Fígado, estômago e pilares do diafragma.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      },
+      {
+       "file": "data/toracica/atlas_23.jpg",
+       "y": 320,
+       "t": "T10–T11 · fígado",
+       "st": "Fígado, estômago e pilares do diafragma.",
+       "tip": "",
+       "w": 480,
+       "h": 452
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tap",
+   "nome": "Tórax · Abdome · Pelve",
+   "sub": "Tórax, abdome e pelve · ombros às coxas",
+   "scout": {
+    "file": "data/tap/scout.jpg",
+    "w": 600,
+    "h": 1060
+   },
+   "exams": {},
+   "phases": [
+    {
+     "id": "s2",
+     "nome": "Sem contraste",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/tap/s2_00.jpg",
+       "y": 125,
+       "t": "Ombros",
+       "st": "Cabeças umerais e glenoides, traqueia, esôfago e musculatura do cíngulo.",
+       "lv": "≈C7–T1",
+       "tip": "Os ombros são a parte mais densa do tórax. Com os braços ao lado do corpo surgem estrias de endurecimento do feixe; por isso, no tórax e no abdome, os braços ficam elevados acima da cabeça.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_01.jpg",
+       "y": 135,
+       "t": "Cabeças umerais",
+       "st": "Úmeros, escápulas, traqueia com ar e esôfago logo atrás dela.",
+       "lv": "≈T1",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_02.jpg",
+       "y": 150,
+       "t": "Ápices pulmonares",
+       "st": "Os pulmões começam a aparecer dos dois lados da traqueia; clavículas e escápulas.",
+       "lv": "≈T2",
+       "tip": "O tórax começa nos ápices, alguns centímetros acima das clavículas. No topograma, marque o início acima dos ápices para não cortar o pulmão.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_03.jpg",
+       "y": 175,
+       "t": "Esternoclaviculares",
+       "st": "Articulações esternoclaviculares, ápices pulmonares, traqueia e vasos do pescoço.",
+       "lv": "≈T2–T3",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_04.jpg",
+       "y": 195,
+       "t": "Manúbrio · vasos supra-aórticos",
+       "st": "Manúbrio esternal, tronco braquiocefálico, carótida comum e subclávia esquerdas, traqueia.",
+       "lv": "≈T3",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_05.jpg",
+       "y": 215,
+       "t": "Arco aórtico",
+       "st": "Arco da aorta, traqueia e veia cava superior.",
+       "lv": "≈T4",
+       "tip": "Sem contraste, o sangue da aorta tem densidade parecida com a do músculo (≈40 UH). Compare com o mesmo nível na série com contraste.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_06.jpg",
+       "y": 240,
+       "t": "Abaixo do arco · carina",
+       "st": "Aorta ascendente e descendente, divisão da traqueia nos brônquios principais, VCS.",
+       "lv": "≈T4–T5",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_07.jpg",
+       "y": 262,
+       "t": "Tronco pulmonar",
+       "st": "Tronco da artéria pulmonar, aorta ascendente e descendente, brônquios principais.",
+       "lv": "≈T5",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_08.jpg",
+       "y": 280,
+       "t": "Artérias pulmonares",
+       "st": "Artérias pulmonares direita e esquerda, átrio esquerdo e veias pulmonares.",
+       "lv": "≈T6",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_09.jpg",
+       "y": 300,
+       "t": "Base do coração",
+       "st": "Raiz da aorta, átrio esquerdo, átrio direito e aorta descendente.",
+       "lv": "≈T7",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_10.jpg",
+       "y": 320,
+       "t": "Câmaras cardíacas",
+       "st": "Ventrículos e átrios, septo, aorta descendente e esôfago.",
+       "lv": "≈T8",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_11.jpg",
+       "y": 345,
+       "t": "Cúpula hepática",
+       "st": "Imagem arredondada na base do pulmão direito, ventrículos e gordura epicárdica.",
+       "lv": "≈T9",
+       "tip": "A \"bola\" na base direita é a cúpula do fígado sob o diafragma, não um nódulo. Com boa inspiração, ela aparece mais abaixo e o pulmão fica mais visível.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_12.jpg",
+       "y": 365,
+       "t": "Fígado e ápice cardíaco",
+       "st": "Fígado, ápice do coração, bases pulmonares e recessos posteriores.",
+       "lv": "≈T9–T10",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_13.jpg",
+       "y": 385,
+       "t": "Fígado sob o diafragma",
+       "st": "Fígado ocupa o hemitórax direito, porção inferior do coração, aorta e recessos costofrênicos.",
+       "lv": "≈T10",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_14.jpg",
+       "y": 405,
+       "t": "Hiato esofágico",
+       "st": "Fígado, veia cava inferior, esôfago passando pelo hiato e início do fundo gástrico.",
+       "lv": "≈T10–T11",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_15.jpg",
+       "y": 435,
+       "t": "Fundo gástrico",
+       "st": "Fígado, fundo gástrico, polo superior do baço e recessos pulmonares posteriores.",
+       "lv": "≈T11",
+       "tip": "Os recessos costofrênicos posteriores descem até perto de L1. O fim do tórax precisa incluir os seios costofrênicos, que ficam abaixo da cúpula vista no topograma.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_16.jpg",
+       "y": 480,
+       "t": "Fígado · baço · adrenais",
+       "st": "Fígado, estômago, baço, glândulas adrenais e pilares do diafragma.",
+       "lv": "≈T12",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_17.jpg",
+       "y": 530,
+       "t": "Polos renais superiores",
+       "st": "Polos superiores dos rins, corpo e cauda do pâncreas, baço e alças.",
+       "lv": "≈L1",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_18.jpg",
+       "y": 575,
+       "t": "Hilos renais",
+       "st": "Rins, pâncreas, duodeno, cólon transverso, aorta e veia cava inferior.",
+       "lv": "≈L1–L2",
+       "tip": "Sem contraste, rim, fígado e baço têm densidades próximas. Esta é a série de referência para cálculo (litíase) e para medir quanto uma lesão realça.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_19.jpg",
+       "y": 640,
+       "t": "Polos renais inferiores",
+       "st": "Polos inferiores dos rins, cólons ascendente e descendente, alças de delgado e psoas.",
+       "lv": "≈L3",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_20.jpg",
+       "y": 720,
+       "t": "Alças · psoas",
+       "st": "Alças intestinais, cólons e músculos psoas; a aorta se divide perto deste nível (≈L4).",
+       "lv": "≈L4",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_21.jpg",
+       "y": 810,
+       "t": "Cristas ilíacas",
+       "st": "Cristas ilíacas, ceco com fezes (bolhas de ar), psoas e musculatura paravertebral.",
+       "lv": "≈L5",
+       "tip": "A crista ilíaca (≈L4–L5) é uma referência fácil no topograma: marca o fim do abdome superior e o início da pelve.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_22.jpg",
+       "y": 860,
+       "t": "Sacroilíacas",
+       "st": "Asas ilíacas, articulações sacroilíacas e alças pélvicas.",
+       "lv": "≈S1",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_23.jpg",
+       "y": 920,
+       "t": "Pelve média",
+       "st": "Sacro inferior, ilíacos, órgãos pélvicos e reto-sigmoide.",
+       "lv": "≈S3",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_24.jpg",
+       "y": 985,
+       "t": "Acetábulos",
+       "st": "Acetábulos e cabeças femorais, bexiga e reto.",
+       "lv": "",
+       "tip": "A bexiga com boa repleção afasta as alças intestinais e melhora a avaliação da pelve. Peça para o paciente não urinar logo antes do exame, se o protocolo pedir.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_25.jpg",
+       "y": 1045,
+       "t": "Sínfise púbica",
+       "st": "Sínfise púbica, colos femorais e trocânteres, ísquios — fim do abdome e pelve.",
+       "lv": "",
+       "tip": "A sínfise púbica é o fim padrão do exame de abdome e pelve.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_26.jpg",
+       "y": 1100,
+       "t": "Coxas proximais",
+       "st": "Diáfises femorais, músculos da coxa e períneo.",
+       "lv": "",
+       "tip": "Abaixo da sínfise, só cubra se houver indicação (hérnia, fístula perineal, trauma). Cobertura além do necessário aumenta o DLP sem ganho diagnóstico.",
+       "w": 440,
+       "h": 292
+      },
+      {
+       "file": "data/tap/s2_27.jpg",
+       "y": 1150,
+       "t": "Coxas",
+       "st": "Fêmures e musculatura das coxas.",
+       "lv": "",
+       "tip": "",
+       "w": 440,
+       "h": 292
+      }
+     ]
+    },
+    {
+     "id": "s1",
+     "nome": "Com contraste IV",
+     "contrast": true,
+     "imgs": [
+      {
+       "file": "data/tap/s1_00.jpg",
+       "y": 290,
+       "t": "Base do coração",
+       "st": "Raiz da aorta, tronco pulmonar e veias pulmonares contrastadas, átrio esquerdo.",
+       "lv": "≈T7",
+       "tip": "Vasos e câmaras cardíacas brancos = contraste iodado na circulação. Use \"Lado a lado\" para comparar com o mesmo nível sem contraste.",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_01.jpg",
+       "y": 300,
+       "t": "Átrio esquerdo",
+       "st": "Átrio esquerdo, veias pulmonares, aorta descendente e esôfago.",
+       "lv": "≈T7",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_02.jpg",
+       "y": 310,
+       "t": "Câmaras cardíacas",
+       "st": "Átrios e ventrículos, aorta descendente.",
+       "lv": "≈T8",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_03.jpg",
+       "y": 325,
+       "t": "Ventrículos",
+       "st": "Ventrículos, septo interventricular e aorta descendente.",
+       "lv": "≈T8",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_04.jpg",
+       "y": 345,
+       "t": "Cúpula hepática",
+       "st": "Cúpula do fígado na base do pulmão direito e coração.",
+       "lv": "≈T9",
+       "tip": "Mesmo nível da cúpula na série sem contraste: aqui o fígado já está mais claro porque realçou com o contraste.",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_05.jpg",
+       "y": 360,
+       "t": "Fígado e ventrículos",
+       "st": "Fígado maior, ventrículos e bases pulmonares.",
+       "lv": "≈T9",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_06.jpg",
+       "y": 375,
+       "t": "Veia cava inferior",
+       "st": "Fígado, porção inferior do coração e veia cava inferior chegando ao átrio direito.",
+       "lv": "≈T10",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_07.jpg",
+       "y": 390,
+       "t": "Ápice cardíaco",
+       "st": "Fígado e ápice do coração.",
+       "lv": "≈T10",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_08.jpg",
+       "y": 405,
+       "t": "Bases pulmonares",
+       "st": "Fígado, esôfago, ápice cardíaco e bases pulmonares.",
+       "lv": "≈T10",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_09.jpg",
+       "y": 420,
+       "t": "Veias hepáticas",
+       "st": "Veias hepáticas contrastadas convergindo para a veia cava inferior.",
+       "lv": "≈T10–T11",
+       "tip": "Veias hepáticas e porta realçadas mostram que a aquisição não é arterial: é fase portal ou mais tardia.",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_10.jpg",
+       "y": 435,
+       "t": "Junção esofagogástrica",
+       "st": "Junção esofagogástrica, fundo gástrico e fígado.",
+       "lv": "≈T11",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_11.jpg",
+       "y": 455,
+       "t": "Estômago · baço",
+       "st": "Fígado, estômago e polo superior do baço.",
+       "lv": "≈T11",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_12.jpg",
+       "y": 470,
+       "t": "Veia porta",
+       "st": "Fígado com ramos portais e hepáticos, baço, aorta, VCI e pilares do diafragma.",
+       "lv": "≈T12",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_13.jpg",
+       "y": 485,
+       "t": "Adrenais",
+       "st": "Fígado, baço, estômago e início das adrenais.",
+       "lv": "≈T12",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_14.jpg",
+       "y": 500,
+       "t": "Adrenais",
+       "st": "Glândulas adrenais, fígado, baço e estômago.",
+       "lv": "≈T12–L1",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_15.jpg",
+       "y": 515,
+       "t": "Ângulo esplênico",
+       "st": "Estômago, baço, ângulo esplênico do cólon e fígado.",
+       "lv": "≈L1",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_16.jpg",
+       "y": 540,
+       "t": "Polos renais superiores",
+       "st": "Polos superiores dos rins, adrenais e cauda do pâncreas.",
+       "lv": "≈L1",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_17.jpg",
+       "y": 560,
+       "t": "Pâncreas",
+       "st": "Rins, pâncreas, veia esplênica e confluência portal.",
+       "lv": "≈L1",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_18.jpg",
+       "y": 580,
+       "t": "Seio renal com contraste",
+       "st": "Hilos renais, pâncreas, duodeno e jejuno.",
+       "lv": "≈L1–L2",
+       "tip": "O ponto branco no seio renal é contraste já excretado no sistema coletor: a aquisição foi feita alguns minutos depois da injeção (fase tardia).",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_19.jpg",
+       "y": 600,
+       "t": "Cabeça do pâncreas",
+       "st": "Rins, cabeça do pâncreas e processo uncinado, vasos mesentéricos.",
+       "lv": "≈L2",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_20.jpg",
+       "y": 620,
+       "t": "Duodeno",
+       "st": "Rins, cabeça do pâncreas, duodeno, veia cava inferior e aorta.",
+       "lv": "≈L2",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_21.jpg",
+       "y": 640,
+       "t": "Polos renais inferiores",
+       "st": "Polos inferiores dos rins, lobo direito do fígado e cólon.",
+       "lv": "≈L2",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_22.jpg",
+       "y": 665,
+       "t": "Alças jejunais",
+       "st": "Polos renais inferiores, alças jejunais e psoas.",
+       "lv": "≈L3",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_23.jpg",
+       "y": 690,
+       "t": "Ponta do fígado",
+       "st": "Ponta do lobo direito do fígado, cólon ascendente e ureteres.",
+       "lv": "≈L3",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_24.jpg",
+       "y": 715,
+       "t": "Ureteres",
+       "st": "Ureteres contrastados (pontos brancos à frente dos psoas), cólons.",
+       "lv": "≈L3–L4",
+       "tip": "Ureter opacificado permite segui-lo até a bexiga — é o objetivo da fase excretora da uro-TC.",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_25.jpg",
+       "y": 745,
+       "t": "Ureteres",
+       "st": "Ureteres, ponta hepática, cólons e aorta distal.",
+       "lv": "≈L4",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_26.jpg",
+       "y": 770,
+       "t": "Ilíacas comuns",
+       "st": "Alças de delgado, cólons, psoas e artérias ilíacas comuns.",
+       "lv": "≈L4",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_27.jpg",
+       "y": 795,
+       "t": "Abaixo da bifurcação",
+       "st": "Alças intestinais e psoas; as cristas ilíacas se aproximam.",
+       "lv": "≈L4–L5",
+       "tip": "",
+       "w": 440,
+       "h": 334
+      },
+      {
+       "file": "data/tap/s1_28.jpg",
+       "y": 820,
+       "t": "Cristas ilíacas",
+       "st": "Cristas ilíacas e ceco com fezes.",
+       "lv": "≈L5",
+       "tip": "Esta série termina na crista ilíaca: cobre tórax inferior e abdome superior. Para abdome total, o fim vai até a sínfise púbica (veja a série sem contraste).",
+       "w": 440,
+       "h": 334
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lombar",
+   "nome": "Coluna lombar",
+   "sub": "Axial · T12 à pelve",
+   "scout": {
+    "file": "data/lombar/scout.jpg",
+    "w": 309,
+    "h": 500
+   },
+   "exams": {
+    "col_lomb": [
+     60,
+     340
+    ],
+    "col_tl": [
+     10,
+     160
+    ],
+    "coccix": [
+     330,
+     470
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/lombar/atlas_00.jpg",
+       "y": 95,
+       "t": "T12 · L1",
+       "st": "Corpo vertebral, polos renais superiores, fígado e baço.",
+       "tip": "A coluna lombar começa em T12.",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_01.jpg",
+       "y": 109,
+       "t": "T12 · L1",
+       "st": "Corpo vertebral, polos renais superiores, fígado e baço.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_02.jpg",
+       "y": 122,
+       "t": "L1 · L2",
+       "st": "Corpos vertebrais, rins, pilares do diafragma e psoas começando.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_03.jpg",
+       "y": 136,
+       "t": "L1 · L2",
+       "st": "Corpos vertebrais, rins, pilares do diafragma e psoas começando.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_04.jpg",
+       "y": 150,
+       "t": "L1 · L2",
+       "st": "Corpos vertebrais, rins, pilares do diafragma e psoas começando.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_05.jpg",
+       "y": 170,
+       "t": "L3",
+       "st": "Corpo vertebral de L3, psoas, rins (polos inferiores) e alças.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_06.jpg",
+       "y": 190,
+       "t": "L3",
+       "st": "Corpo vertebral de L3, psoas, rins (polos inferiores) e alças.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_07.jpg",
+       "y": 210,
+       "t": "L4",
+       "st": "Corpo de L4, psoas, musculatura paravertebral e cristas ilíacas se aproximando.",
+       "tip": "A crista ilíaca fica no nível de L4–L5: boa referência no topograma.",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_08.jpg",
+       "y": 230,
+       "t": "L4",
+       "st": "Corpo de L4, psoas, musculatura paravertebral e cristas ilíacas se aproximando.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_09.jpg",
+       "y": 255,
+       "t": "L4",
+       "st": "Corpo de L4, psoas, musculatura paravertebral e cristas ilíacas se aproximando.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_10.jpg",
+       "y": 280,
+       "t": "L5 · cristas ilíacas",
+       "st": "L5, asas ilíacas, psoas e músculos paravertebrais.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_11.jpg",
+       "y": 300,
+       "t": "L5 · cristas ilíacas",
+       "st": "L5, asas ilíacas, psoas e músculos paravertebrais.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_12.jpg",
+       "y": 320,
+       "t": "S1 · sacro",
+       "st": "Sacro, articulações sacroilíacas e asas ilíacas.",
+       "tip": "Fim da coluna lombar (S1); para o cóccix, continue até o ápice.",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_13.jpg",
+       "y": 345,
+       "t": "S1 · sacro",
+       "st": "Sacro, articulações sacroilíacas e asas ilíacas.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_14.jpg",
+       "y": 370,
+       "t": "Pelve",
+       "st": "Sacro inferior, ilíacos e órgãos pélvicos.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_15.jpg",
+       "y": 395,
+       "t": "Pelve",
+       "st": "Sacro inferior, ilíacos e órgãos pélvicos.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      },
+      {
+       "file": "data/lombar/atlas_16.jpg",
+       "y": 420,
+       "t": "Pelve",
+       "st": "Sacro inferior, ilíacos e órgãos pélvicos.",
+       "tip": "",
+       "w": 480,
+       "h": 428
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "punho",
+   "nome": "Punho · Mão",
+   "sub": "Axial · metacarpos ao rádio distal",
+   "scout": {
+    "file": "data/punho/scout.jpg",
+    "w": 600,
+    "h": 728
+   },
+   "exams": {
+    "punho": [
+     220,
+     500
+    ],
+    "mao": [
+     0,
+     420
+    ],
+    "escafoide": [
+     280,
+     420
+    ],
+    "rud": [
+     340,
+     480
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/punho/atlas_00.jpg",
+       "y": 170,
+       "t": "Diáfises dos metacarpos",
+       "st": "Metacarpos do 1º ao 5º, interósseos e tendões.",
+       "tip": "Na mão, os metacarpos devem aparecer redondos e separados.",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_01.jpg",
+       "y": 185,
+       "t": "Diáfises dos metacarpos",
+       "st": "Metacarpos do 1º ao 5º, interósseos e tendões.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_02.jpg",
+       "y": 200,
+       "t": "Diáfises dos metacarpos",
+       "st": "Metacarpos do 1º ao 5º, interósseos e tendões.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_03.jpg",
+       "y": 215,
+       "t": "Bases dos metacarpos",
+       "st": "Bases dos metacarpos e trapézio.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_04.jpg",
+       "y": 230,
+       "t": "Bases dos metacarpos",
+       "st": "Bases dos metacarpos e trapézio.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_05.jpg",
+       "y": 247,
+       "t": "Bases dos metacarpos",
+       "st": "Bases dos metacarpos e trapézio.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_06.jpg",
+       "y": 265,
+       "t": "Fileira distal do carpo",
+       "st": "Hamato, capitato, trapezoide e trapézio.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_07.jpg",
+       "y": 282,
+       "t": "Fileira distal do carpo",
+       "st": "Hamato, capitato, trapezoide e trapézio.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_08.jpg",
+       "y": 300,
+       "t": "Fileira proximal do carpo",
+       "st": "Escafoide, semilunar, piramidal e pisiforme.",
+       "tip": "O escafoide é o osso do carpo que mais fratura: confira o córtex inteiro.",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_09.jpg",
+       "y": 317,
+       "t": "Fileira proximal do carpo",
+       "st": "Escafoide, semilunar, piramidal e pisiforme.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_10.jpg",
+       "y": 335,
+       "t": "Fileira proximal do carpo",
+       "st": "Escafoide, semilunar, piramidal e pisiforme.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_11.jpg",
+       "y": 358,
+       "t": "Radioulnar distal",
+       "st": "Superfície articular do rádio, cabeça da ulna e incisura sigmoide.",
+       "tip": "Nível da RUD: compare a posição da ulna em pronação e supinação.",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_12.jpg",
+       "y": 380,
+       "t": "Radioulnar distal",
+       "st": "Superfície articular do rádio, cabeça da ulna e incisura sigmoide.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_13.jpg",
+       "y": 400,
+       "t": "Rádio e ulna distais",
+       "st": "Metáfises do rádio e da ulna, tendões flexores e extensores.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_14.jpg",
+       "y": 420,
+       "t": "Rádio e ulna distais",
+       "st": "Metáfises do rádio e da ulna, tendões flexores e extensores.",
+       "tip": "",
+       "w": 478,
+       "h": 520
+      },
+      {
+       "file": "data/punho/atlas_15.jpg",
+       "y": 437,
+       "t": "Rádio e ulna distais",
+       "st": "Metáfises do rádio e da ulna, tendões flexores e extensores.",
+       "tip": "",
+       "w": 480,
+       "h": 443
+      },
+      {
+       "file": "data/punho/atlas_16.jpg",
+       "y": 453,
+       "t": "Rádio e ulna distais",
+       "st": "Metáfises do rádio e da ulna, tendões flexores e extensores.",
+       "tip": "",
+       "w": 480,
+       "h": 443
+      },
+      {
+       "file": "data/punho/atlas_17.jpg",
+       "y": 470,
+       "t": "Rádio e ulna distais",
+       "st": "Metáfises do rádio e da ulna, tendões flexores e extensores.",
+       "tip": "",
+       "w": 480,
+       "h": 443
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joelho",
+   "nome": "Joelho",
+   "sub": "Axial · fêmur distal à tíbia proximal",
+   "scout": {
+    "file": "data/joelho/scout.jpg",
+    "w": 500,
+    "h": 448
+   },
+   "exams": {
+    "joelho": [
+     20,
+     330
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/joelho/atlas_00.jpg",
+       "y": 40,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "O joelho começa uns 5 cm acima da patela (recesso suprapatelar).",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_01.jpg",
+       "y": 52,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_02.jpg",
+       "y": 63,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_03.jpg",
+       "y": 75,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_04.jpg",
+       "y": 87,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_05.jpg",
+       "y": 98,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_06.jpg",
+       "y": 110,
+       "t": "Diáfise do fêmur",
+       "st": "Fêmur distal (anel cortical) e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_07.jpg",
+       "y": 123,
+       "t": "Metáfise femoral · patela",
+       "st": "Metáfise do fêmur e polo superior da patela.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_08.jpg",
+       "y": 137,
+       "t": "Metáfise femoral · patela",
+       "st": "Metáfise do fêmur e polo superior da patela.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_09.jpg",
+       "y": 150,
+       "t": "Metáfise femoral · patela",
+       "st": "Metáfise do fêmur e polo superior da patela.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_10.jpg",
+       "y": 163,
+       "t": "Patela e tróclea",
+       "st": "Patela sobre a tróclea femoral.",
+       "tip": "Nível da TA-GT: a tróclea é a referência do fêmur.",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_11.jpg",
+       "y": 176,
+       "t": "Patela e tróclea",
+       "st": "Patela sobre a tróclea femoral.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_12.jpg",
+       "y": 189,
+       "t": "Patela e tróclea",
+       "st": "Patela sobre a tróclea femoral.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_13.jpg",
+       "y": 202,
+       "t": "Côndilos femorais",
+       "st": "Côndilos medial e lateral e fossa intercondilar.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_14.jpg",
+       "y": 215,
+       "t": "Côndilos femorais",
+       "st": "Côndilos medial e lateral e fossa intercondilar.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_15.jpg",
+       "y": 238,
+       "t": "Interlinha articular",
+       "st": "Espaço articular, meniscos e ligamentos cruzados.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_16.jpg",
+       "y": 249,
+       "t": "Platô tibial",
+       "st": "Platô tibial e cabeça da fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_17.jpg",
+       "y": 259,
+       "t": "Platô tibial",
+       "st": "Platô tibial e cabeça da fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_18.jpg",
+       "y": 270,
+       "t": "Platô tibial",
+       "st": "Platô tibial e cabeça da fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_19.jpg",
+       "y": 282,
+       "t": "Platô tibial",
+       "st": "Platô tibial e cabeça da fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_20.jpg",
+       "y": 295,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "A tuberosidade anterior da tíbia é a referência tibial da TA-GT.",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_21.jpg",
+       "y": 308,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_22.jpg",
+       "y": 320,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_23.jpg",
+       "y": 334,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_24.jpg",
+       "y": 349,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_25.jpg",
+       "y": 363,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_26.jpg",
+       "y": 377,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_27.jpg",
+       "y": 391,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_28.jpg",
+       "y": 406,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      },
+      {
+       "file": "data/joelho/atlas_29.jpg",
+       "y": 420,
+       "t": "Tíbia e fíbula proximais",
+       "st": "Tuberosidade anterior da tíbia, tíbia e fíbula.",
+       "tip": "",
+       "w": 480,
+       "h": 430
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "nome": "Pé · Tornozelo",
+   "sub": "Axial · tíbia distal à planta do pé",
+   "scout": {
+    "file": "data/pe/scout.jpg",
+    "w": 552,
+    "h": 321
+   },
+   "exams": {
+    "tornozelo": [
+     70,
+     200
+    ],
+    "pe": [
+     80,
+     265
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/pe/atlas_00.jpg",
+       "y": 100,
+       "t": "Tíbia e fíbula distais",
+       "st": "Pilão tibial, maléolos e tendões ao redor do tornozelo.",
+       "tip": "O tornozelo começa uns 5 cm acima da articulação tibiotalar.",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_01.jpg",
+       "y": 108,
+       "t": "Tíbia e fíbula distais",
+       "st": "Pilão tibial, maléolos e tendões ao redor do tornozelo.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_02.jpg",
+       "y": 115,
+       "t": "Tíbia e fíbula distais",
+       "st": "Pilão tibial, maléolos e tendões ao redor do tornozelo.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_03.jpg",
+       "y": 122,
+       "t": "Articulação tibiotalar",
+       "st": "Cúpula do tálus entre os maléolos medial e lateral.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_04.jpg",
+       "y": 130,
+       "t": "Articulação tibiotalar",
+       "st": "Cúpula do tálus entre os maléolos medial e lateral.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_05.jpg",
+       "y": 135,
+       "t": "Articulação tibiotalar",
+       "st": "Cúpula do tálus entre os maléolos medial e lateral.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_06.jpg",
+       "y": 140,
+       "t": "Tálus · subtalar",
+       "st": "Corpo do tálus, calcâneo, articulação subtalar e seio do tarso.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_07.jpg",
+       "y": 145,
+       "t": "Tálus · subtalar",
+       "st": "Corpo do tálus, calcâneo, articulação subtalar e seio do tarso.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_08.jpg",
+       "y": 150,
+       "t": "Tálus · subtalar",
+       "st": "Corpo do tálus, calcâneo, articulação subtalar e seio do tarso.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_09.jpg",
+       "y": 155,
+       "t": "Tálus · subtalar",
+       "st": "Corpo do tálus, calcâneo, articulação subtalar e seio do tarso.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_10.jpg",
+       "y": 160,
+       "t": "Calcâneo · navicular",
+       "st": "Calcâneo, cabeça do tálus, navicular e cuboide.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_11.jpg",
+       "y": 165,
+       "t": "Calcâneo · navicular",
+       "st": "Calcâneo, cabeça do tálus, navicular e cuboide.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_12.jpg",
+       "y": 170,
+       "t": "Calcâneo · navicular",
+       "st": "Calcâneo, cabeça do tálus, navicular e cuboide.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_13.jpg",
+       "y": 175,
+       "t": "Calcâneo · navicular",
+       "st": "Calcâneo, cabeça do tálus, navicular e cuboide.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_14.jpg",
+       "y": 180,
+       "t": "Tarso",
+       "st": "Cuneiformes, cuboide e bases dos metatarsos.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_15.jpg",
+       "y": 185,
+       "t": "Tarso",
+       "st": "Cuneiformes, cuboide e bases dos metatarsos.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_16.jpg",
+       "y": 190,
+       "t": "Tarso",
+       "st": "Cuneiformes, cuboide e bases dos metatarsos.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_17.jpg",
+       "y": 195,
+       "t": "Tarso",
+       "st": "Cuneiformes, cuboide e bases dos metatarsos.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_18.jpg",
+       "y": 200,
+       "t": "Metatarsos",
+       "st": "Diáfises dos metatarsos e músculos plantares.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_19.jpg",
+       "y": 205,
+       "t": "Metatarsos",
+       "st": "Diáfises dos metatarsos e músculos plantares.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_20.jpg",
+       "y": 210,
+       "t": "Metatarsos",
+       "st": "Diáfises dos metatarsos e músculos plantares.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_21.jpg",
+       "y": 215,
+       "t": "Metatarsos",
+       "st": "Diáfises dos metatarsos e músculos plantares.",
+       "tip": "",
+       "w": 480,
+       "h": 418
+      },
+      {
+       "file": "data/pe/atlas_22.jpg",
+       "y": 220,
+       "t": "Metatarsos",
+       "st": "Diáfises dos metatarsos e músculos plantares.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_23.jpg",
+       "y": 225,
+       "t": "Antepé",
+       "st": "Cabeças dos metatarsos e falanges.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_24.jpg",
+       "y": 230,
+       "t": "Antepé",
+       "st": "Cabeças dos metatarsos e falanges.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_25.jpg",
+       "y": 234,
+       "t": "Antepé",
+       "st": "Cabeças dos metatarsos e falanges.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_26.jpg",
+       "y": 238,
+       "t": "Antepé",
+       "st": "Cabeças dos metatarsos e falanges.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_27.jpg",
+       "y": 243,
+       "t": "Planta do pé",
+       "st": "Pele e gordura plantar: fim do volume.",
+       "tip": "Os dois pés lado a lado e simétricos facilitam a comparação.",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_28.jpg",
+       "y": 248,
+       "t": "Planta do pé",
+       "st": "Pele e gordura plantar: fim do volume.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      },
+      {
+       "file": "data/pe/atlas_29.jpg",
+       "y": 252,
+       "t": "Planta do pé",
+       "st": "Pele e gordura plantar: fim do volume.",
+       "tip": "",
+       "w": 480,
+       "h": 495
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corpo",
+   "nome": "Corpo inteiro",
+   "sub": "Axial · vértex aos pés (corpo total)",
+   "scout": {
+    "file": "data/corpo/scout.jpg",
+    "w": 378,
+    "h": 500
+   },
+   "exams": {
+    "quadril": [
+     255,
+     320
+    ],
+    "coxa": [
+     290,
+     420
+    ],
+    "perna": [
+     420,
+     495
+    ]
+   },
+   "phases": [
+    {
+     "id": "atlas",
+     "nome": "Axial (referência)",
+     "contrast": false,
+     "imgs": [
+      {
+       "file": "data/corpo/atlas_00.jpg",
+       "y": 25,
+       "t": "Crânio",
+       "st": "Encéfalo e calota craniana.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_01.jpg",
+       "y": 40,
+       "t": "Crânio",
+       "st": "Encéfalo e calota craniana.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_02.jpg",
+       "y": 55,
+       "t": "Crânio",
+       "st": "Encéfalo e calota craniana.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_03.jpg",
+       "y": 65,
+       "t": "Face · pescoço",
+       "st": "Maxila, mandíbula e coluna cervical.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_04.jpg",
+       "y": 75,
+       "t": "Face · pescoço",
+       "st": "Maxila, mandíbula e coluna cervical.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_05.jpg",
+       "y": 90,
+       "t": "Face · pescoço",
+       "st": "Maxila, mandíbula e coluna cervical.",
+       "tip": "",
+       "w": 480,
+       "h": 490
+      },
+      {
+       "file": "data/corpo/atlas_06.jpg",
+       "y": 105,
+       "t": "Ombros",
+       "st": "Cabeças umerais, clavículas e ápices pulmonares.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_07.jpg",
+       "y": 125,
+       "t": "Tórax",
+       "st": "Pulmões, mediastino e coração.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_08.jpg",
+       "y": 145,
+       "t": "Tórax",
+       "st": "Pulmões, mediastino e coração.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_09.jpg",
+       "y": 165,
+       "t": "Tórax",
+       "st": "Pulmões, mediastino e coração.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_10.jpg",
+       "y": 190,
+       "t": "Abdome superior",
+       "st": "Fígado, baço, estômago e rins.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_11.jpg",
+       "y": 208,
+       "t": "Abdome superior",
+       "st": "Fígado, baço, estômago e rins.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_12.jpg",
+       "y": 225,
+       "t": "Abdome superior",
+       "st": "Fígado, baço, estômago e rins.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_13.jpg",
+       "y": 240,
+       "t": "Abdome superior",
+       "st": "Fígado, baço, estômago e rins.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_14.jpg",
+       "y": 255,
+       "t": "Pelve",
+       "st": "Asas ilíacas, sacro e alças pélvicas.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_15.jpg",
+       "y": 270,
+       "t": "Pelve",
+       "st": "Asas ilíacas, sacro e alças pélvicas.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_16.jpg",
+       "y": 285,
+       "t": "Quadris",
+       "st": "Acetábulos, cabeças femorais e bexiga.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_17.jpg",
+       "y": 300,
+       "t": "Quadris",
+       "st": "Acetábulos, cabeças femorais e bexiga.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_18.jpg",
+       "y": 320,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_19.jpg",
+       "y": 336,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_20.jpg",
+       "y": 352,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_21.jpg",
+       "y": 368,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_22.jpg",
+       "y": 384,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_23.jpg",
+       "y": 400,
+       "t": "Coxas",
+       "st": "Diáfises femorais e musculatura da coxa.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_24.jpg",
+       "y": 410,
+       "t": "Joelhos",
+       "st": "Patelas, côndilos femorais e platôs tibiais.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_25.jpg",
+       "y": 420,
+       "t": "Joelhos",
+       "st": "Patelas, côndilos femorais e platôs tibiais.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_26.jpg",
+       "y": 440,
+       "t": "Pernas",
+       "st": "Tíbias, fíbulas e panturrilhas.",
+       "tip": "Corpo total: o topograma precisa cobrir do vértex aos pés.",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_27.jpg",
+       "y": 457,
+       "t": "Pernas",
+       "st": "Tíbias, fíbulas e panturrilhas.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_28.jpg",
+       "y": 473,
+       "t": "Pernas",
+       "st": "Tíbias, fíbulas e panturrilhas.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      },
+      {
+       "file": "data/corpo/atlas_29.jpg",
+       "y": 490,
+       "t": "Pernas",
+       "st": "Tíbias, fíbulas e panturrilhas.",
+       "tip": "",
+       "w": 480,
+       "h": 401
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
