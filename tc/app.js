@@ -8,7 +8,20 @@
   // Constante didática: 1 px do topograma (scout) equivale a cerca de 0,8 mm.
   var ESCALA_MM = 0.8;
   // mm por pixel do topograma, estimado por região (altura real aproximada da área do topograma ÷ altura em px).
-  var ESCALA_REGIAO = { cranio: 0.41, face: 0.4, pescoco: 0.7, cervical: 0.5, ombro: 0.75, toracica: 1.28, tap: 0.8, lombar: 0.8, punho: 0.34, joelho: 0.67, pe: 0.78, corpo: 3.5 };
+  var ESCALA_REGIAO = { cranio: 0.41, face: 0.45, pescoco: 0.6, cervical: 0.3, ombro: 0.75, toracica: 0.85, tap: 0.8, lombar: 0.56, punho: 0.34, joelho: 0.67, pe: 0.78, corpo: 3.5 };
+  // Nome da incidência do topograma principal (o que vem com os cortes reais posicionados).
+  var TOPO1_NOME = { cranio: 'LATERAL', face: 'AP', pescoco: 'LATERAL (reconstr. sagital)', cervical: 'LATERAL (reconstr. sagital)', ombro: 'AP', toracica: 'LATERAL (reconstr. sagital)', tap: 'AP', lombar: 'LATERAL (reconstr. sagital)', punho: 'AP', joelho: 'AP (reconstr. coronal)', pe: 'LATERAL', corpo: 'AP (reconstr. coronal)' };
+  // Segundo topograma real (incidência ortogonal) e o alinhamento com o principal: y2 = a·y1 + b (pontos anatômicos
+  // conferidos à mão: vértex/mento, dentes/fúrcula, C7/T12, ápices/diafragma, L1/L4). cx = centro do corpo em px; mm = mm/px.
+  var TOPO2 = {
+    cranio:   { file: 'data/face/scout.jpg',              nome: 'AP',      a: 0.917, b: 36.3,   cx: 300, mm: 0.45 },
+    face:     { file: 'data/cranio/scout.jpg',            nome: 'LATERAL', a: 1.0905, b: -39.6, cx: 270, mm: 0.41 },
+    pescoco:  { file: 'data/topo2/cabeca_pescoco_ap.jpg', nome: 'AP',      a: 0.744, b: 73.4,   cx: 250, mm: 0.8 },
+    cervical: { file: 'data/topo2/cabeca_pescoco_ap.jpg', nome: 'AP',      a: 0.303, b: 173.8,  cx: 250, mm: 1.0 },
+    toracica: { file: 'data/topo2/torax_ap.jpg',          nome: 'AP',      a: 1.446, b: 122.8,  cx: 297, mm: 0.59 },
+    tap:      { file: 'data/topo2/tronco_lat.jpg',        nome: 'LATERAL', a: 1.5,   b: 100,    cx: 320, mm: 0.53 },
+    lombar:   { file: 'data/topo2/abdome_ap.jpg',         nome: 'AP',      a: 0.946, b: 334,    cx: 300, mm: 0.59 }
+  };
   // Tolerância de toque/clique para pegar as linhas da faixa, em pixels de tela.
   var ALCA_TELA = 10;
   // Regiões de cabeça (cabeca = true e protocolo de referência de cabeça).
@@ -214,6 +227,9 @@
     S.scoutId = null;
     S.scout = null;
     atualizarTudo();
+    S.scout2 = null;
+    var t2 = TOPO2[r.id];
+    if (t2) carregarImagem(t2.file).then(function (im) { if (S.regiao !== r) return; S.scout2 = im; atualizarTudo(); }).catch(function () {});
     carregarImagem(r.scout.file).then(function (im) {
       if (S.regiao !== r) return; // troca de região enquanto carregava
       S.scout = im;
@@ -442,80 +458,60 @@
     };
   }
 
-  // Modo de arraste sob o ponteiro, sem considerar a inclinação do gantry (só desenho).
-  function modoEm(q) {
-    var f = S.faixa, tol = ALCA_TELA * q.escala;
-    var cx = S.regiao.scout.w / 2, meio = S.fov / ESCALA_MM / 2;
-    var dentroX = Math.abs(q.x - cx) <= meio;
-    if (dentroX && Math.abs(q.y - f.y0) <= tol) return 'inicio';
-    if (dentroX && Math.abs(q.y - f.y1) <= tol) return 'fim';
-    if (dentroX && q.y > f.y0 && q.y < f.y1) return 'mover';
+  // Modo de arraste sob o ponteiro (em coordenadas da vista), sem considerar a inclinação do gantry.
+  function modoEm(q, V) {
+    var f = S.faixa, tol = ALCA_TELA * q.escala, y0 = V.a * f.y0 + V.b, y1 = V.a * f.y1 + V.b;
+    var dentroX = Math.abs(q.x - V.cx) <= S.fov / V.mm / 2;
+    if (dentroX && Math.abs(q.y - y0) <= tol) return 'inicio';
+    if (dentroX && Math.abs(q.y - y1) <= tol) return 'fim';
+    if (dentroX && q.y > y0 && q.y < y1) return 'mover';
     return null;
   }
 
-  function desenharTopograma() {
-    var c = $('vpScout');
-    var r = S.regiao;
-    if (!r || !S.scout || S.scoutId !== r.id) return;
-    var w = r.scout.w, h = r.scout.h;
+  function vistaTopo(qual) {
+    var r = S.regiao; if (!r) return null;
+    if (qual === 1) return S.scout && S.scoutId === r.id ? { img: S.scout, w: r.scout.w, h: r.scout.h, a: 1, b: 0, cx: r.scout.w / 2, mm: ESCALA_MM } : null;
+    var t = TOPO2[r.id]; if (!t || !S.scout2) return null;
+    return { img: S.scout2, w: S.scout2.naturalWidth, h: S.scout2.naturalHeight, a: t.a, b: t.b, cx: t.cx, mm: t.mm };
+  }
+  function desenharTopograma() { desenharVista('vpScout', vistaTopo(1)); desenharVista('vpScout2', vistaTopo(2)); }
+  function desenharVista(id, V) {
+    var c = $(id); if (!c) return;
+    var msg = $(id === 'vpScout' ? 'msgScout1' : 'msgScout2');
+    if (!V) {
+      var g0 = c.getContext('2d'); g0.clearRect(0, 0, c.width, c.height);
+      if (msg) msg.textContent = (id === 'vpScout2' && S.regiao && !TOPO2[S.regiao.id]) ? 'Esta região tem só um topograma real. Planeje no topograma ao lado.' : '';
+      return;
+    }
+    if (msg) msg.textContent = '';
+    var w = V.w, h = V.h;
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     var g = c.getContext('2d');
     g.clearRect(0, 0, w, h);
-    g.drawImage(S.scout, 0, 0, w, h);
-
-    var f = S.faixa;
-    var cx = w / 2;
-    var fovPx = S.fov / ESCALA_MM;
-    var xL = cx - fovPx / 2, xR = cx + fovPx / 2;
-    var ym = (f.y0 + f.y1) / 2;
+    g.drawImage(V.img, 0, 0, w, h);
+    var Y = function (y) { return V.a * y + V.b; };
+    var f = S.faixa, y0 = Y(f.y0), y1 = Y(f.y1);
+    var cx = V.cx, fovPx = S.fov / V.mm, xL = cx - fovPx / 2, xR = cx + fovPx / 2, ym = (y0 + y1) / 2;
     var lw = Math.max(1, w / 400), lwF = Math.max(2, w / 250);
-
     g.save();
-    g.translate(cx, ym);
-    g.rotate(S.gantry * Math.PI / 180);
-    g.translate(-cx, -ym);
-
-    // Faixa de varredura (largura = FOV)
+    g.translate(cx, ym); g.rotate((id === 'vpScout' ? 1 : 0) * S.gantry * Math.PI / 180); g.translate(-cx, -ym);
     g.fillStyle = 'rgba(255,210,63,0.22)';
-    g.fillRect(xL, f.y0, fovPx, f.y1 - f.y0);
-
-    // Cortes planejados: um traço por espessura ao longo da faixa
+    g.fillRect(xL, y0, fovPx, y1 - y0);
     var passo = S.p.espessura / ESCALA_MM;
     var n = Math.max(1, Math.round((f.y1 - f.y0) * ESCALA_MM / S.p.espessura));
     var pulo = Math.max(1, Math.ceil(n / MAX_LINHAS));
-    g.strokeStyle = 'rgba(127,209,255,0.55)';
-    g.lineWidth = lw;
-    g.beginPath();
-    for (var k = 0; k < n; k += pulo) {
-      var y = f.y0 + (k + 0.5) * passo;
-      if (y > f.y1) break;
-      g.moveTo(xL, y);
-      g.lineTo(xR, y);
-    }
+    g.strokeStyle = 'rgba(127,209,255,0.55)'; g.lineWidth = lw; g.beginPath();
+    for (var k = 0; k < n; k += pulo) { var yy = f.y0 + (k + 0.5) * passo; if (yy > f.y1) break; var yv = Y(yy); g.moveTo(xL, yv); g.lineTo(xR, yv); }
     g.stroke();
-
-    // Linhas de início e fim
-    g.strokeStyle = '#ffd23f';
-    g.lineWidth = lwF;
-    g.beginPath();
-    g.moveTo(xL - 8, f.y0); g.lineTo(xR + 8, f.y0);
-    g.moveTo(xL - 8, f.y1); g.lineTo(xR + 8, f.y1);
-    g.stroke();
+    g.strokeStyle = '#ffd23f'; g.lineWidth = lwF; g.beginPath();
+    g.moveTo(xL - 8, y0); g.lineTo(xR + 8, y0); g.moveTo(xL - 8, y1); g.lineTo(xR + 8, y1); g.stroke();
     var fs = Math.max(10, Math.round(w / 45));
-    g.fillStyle = '#ffd23f';
-    g.font = 'bold ' + fs + 'px monospace';
-    g.fillText('INÍCIO', xL, f.y0 - 4);
-    g.fillText('FIM', xL, f.y1 + fs);
-
-    // Linha do corte atual da janela de aquisição (só se for desta região)
+    g.fillStyle = '#ffd23f'; g.font = 'bold ' + fs + 'px monospace';
+    g.fillText('INÍCIO', xL, y0 - 4); g.fillText('FIM', xL, y1 + fs);
     var sv = S.v2.serie;
-    if (sv && sv.regiao === r.id && sv.imgs[S.v2.corte]) {
-      var yc = sv.imgs[S.v2.corte].y;
-      g.strokeStyle = '#3fe0d0';
-      g.lineWidth = lwF;
-      g.beginPath();
-      g.moveTo(xL - 8, yc); g.lineTo(xR + 8, yc);
-      g.stroke();
+    if (sv && sv.regiao === S.regiao.id && sv.imgs[S.v2.corte]) {
+      var yc = Y(sv.imgs[S.v2.corte].y);
+      g.strokeStyle = '#3fe0d0'; g.lineWidth = lwF; g.beginPath(); g.moveTo(xL - 8, yc); g.lineTo(xR + 8, yc); g.stroke();
     }
     g.restore();
   }
@@ -527,39 +523,38 @@
     $('hudScoutTL').textContent = 'TOPOGRAMA\nGantry ' + S.gantry + '°';
     $('hudScoutTR').textContent = 'Faixa ' + Math.round(comp) + ' mm\nInício ' + S.faixa.y0 + ' px · Fim ' + S.faixa.y1 + ' px';
     $('hudScoutBL').textContent = 'FOV ' + S.fov + ' mm';
+    $('hudScoutTL').textContent = 'TOPOGRAMA ' + (TOPO1_NOME[r.id] || '') + '\nGantry ' + S.gantry + '°';
+    var t2 = TOPO2[r.id];
+    $('hudScout2TL').textContent = t2 ? 'TOPOGRAMA ' + t2.nome : 'TOPOGRAMA 2';
+    $('hudScout2TR').textContent = t2 ? 'Faixa ' + Math.round(comp) + ' mm' : '';
+    $('hudScout2BL').textContent = t2 ? 'FOV ' + S.fov + ' mm' : '';
   }
 
-  // Arraste das linhas e da faixa com mouse e toque
-  function ligarTopograma() {
-    var c = $('vpScout');
+  // Arraste das linhas e da faixa com mouse e toque, nos dois topogramas
+  function ligarTopograma() { ligarVista('vpScout', 1); ligarVista('vpScout2', 2); }
+  function ligarVista(id, qual) {
+    var c = $(id); if (!c) return;
+    var paraY1 = function (V, yv) { return (yv - V.b) / V.a; };
     c.addEventListener('pointerdown', function (ev) {
-      if (!S.regiao || !S.scout) return;
-      var q = ponteiro(c, ev);
-      var modo = modoEm(q);
+      var V = vistaTopo(qual); if (!V) return;
+      var q = ponteiro(c, ev), modo = modoEm(q, V);
       if (!modo) return;
-      S.drag = { modo: modo, grab: q.y - S.faixa.y0 };
+      S.drag = { modo: modo, grab: paraY1(V, q.y) - S.faixa.y0, qual: qual };
       c.setPointerCapture(ev.pointerId);
       ev.preventDefault();
     });
     c.addEventListener('pointermove', function (ev) {
-      if (!S.regiao || !S.scout) return;
-      if (!S.drag) {
-        var m = modoEm(ponteiro(c, ev));
+      var V = vistaTopo(qual); if (!V) return;
+      var q = ponteiro(c, ev);
+      if (!S.drag || S.drag.qual !== qual) {
+        var m = modoEm(q, V);
         c.style.cursor = m === 'mover' ? 'move' : (m ? 'ns-resize' : 'crosshair');
         return;
       }
-      var q = ponteiro(c, ev);
-      var h = S.regiao.scout.h, f = S.faixa;
-      if (S.drag.modo === 'inicio') {
-        f.y0 = clamp(q.y, 0, f.y1 - 2);
-      } else if (S.drag.modo === 'fim') {
-        f.y1 = clamp(q.y, f.y0 + 2, h);
-      } else {
-        var len = f.y1 - f.y0;
-        var ny = clamp(q.y - S.drag.grab, 0, h - len);
-        f.y0 = ny;
-        f.y1 = ny + len;
-      }
+      var y = paraY1(V, q.y), h = S.regiao.scout.h, f = S.faixa;
+      if (S.drag.modo === 'inicio') f.y0 = clamp(y, 0, f.y1 - 2);
+      else if (S.drag.modo === 'fim') f.y1 = clamp(y, f.y0 + 2, h);
+      else { var len = f.y1 - f.y0, ny = clamp(y - S.drag.grab, 0, h - len); f.y0 = ny; f.y1 = ny + len; }
       atualizarTudo();
     });
     var fim = function (ev) {
@@ -571,16 +566,12 @@
     };
     c.addEventListener('pointerup', fim);
     c.addEventListener('pointercancel', fim);
-    // Teclado: setas movem a faixa inteira
     c.addEventListener('keydown', function (ev) {
       if (!S.regiao) return;
-      var delta = 0;
-      if (ev.key === 'ArrowUp') delta = -2;
-      else if (ev.key === 'ArrowDown') delta = 2;
+      var delta = ev.key === 'ArrowUp' ? -2 : ev.key === 'ArrowDown' ? 2 : 0;
       if (!delta) return;
       ev.preventDefault();
-      var h = S.regiao.scout.h, len = S.faixa.y1 - S.faixa.y0;
-      var ny = clamp(S.faixa.y0 + delta, 0, h - len);
+      var h = S.regiao.scout.h, len = S.faixa.y1 - S.faixa.y0, ny = clamp(S.faixa.y0 + delta, 0, h - len);
       S.faixa = { y0: ny, y1: ny + len };
       atualizarTudo();
     });

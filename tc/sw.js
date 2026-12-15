@@ -1,7 +1,7 @@
 /* Service worker do Simulador TC (PC/navegador, tela aberta).
    App: cache-first para arquivos estáticos; index.html em network-first (sempre pega a versão nova quando online).
    Imagens em ./data/*.jpg ficam em cache separado (stc-img-v1), preenchido sob demanda. */
-var CACHE='stc-v2';
+var CACHE='stc-v3';
 var IMGCACHE='stc-img-v1';
 var FILES=["./", "./index.html", "./app.js", "./sim.js", "./app-config.js", "./premium-web.js", "./manifest.webmanifest", "./data/catalog.json"];
 /* domínios externos (assinatura/SDK): sem interceptação */

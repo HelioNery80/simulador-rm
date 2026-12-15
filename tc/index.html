@@ -110,7 +110,7 @@
   .region-btn .sub{display:block;font-size:10.5px;font-weight:400;color:#93aecf;margin-top:2px;}
 
   /* ---- Viewports ---- */
-  .viewports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .viewports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
   .vp-col{display:flex;flex-direction:column;min-width:0;}
   .viewport{
     position:relative;background:#01050a;border:2px solid #1d3a60;border-radius:3px;
@@ -246,7 +246,7 @@
     <div class="center">
 
       <section class="panel" aria-labelledby="tPanelLoc">
-        <div class="panel-title" id="tPanelLoc">Localizador — topograma e três janelas</div>
+        <div class="panel-title" id="tPanelLoc">Localizador — dois topogramas e duas janelas</div>
         <div class="viewports">
 
           <div class="vp-col">
@@ -255,6 +255,17 @@
               <pre class="vp-corner tl" id="hudScoutTL"></pre>
               <pre class="vp-corner tr" id="hudScoutTR"></pre>
               <pre class="vp-corner bl" id="hudScoutBL"></pre>
+              <div class="vp-msg" id="msgScout1"></div>
+            </div>
+          </div>
+
+          <div class="vp-col">
+            <div class="viewport">
+              <canvas id="vpScout2" tabindex="0" role="img" aria-label="Segundo topograma (incidência ortogonal) com a mesma faixa de varredura. Também dá para arrastar as linhas."></canvas>
+              <pre class="vp-corner tl" id="hudScout2TL"></pre>
+              <pre class="vp-corner tr" id="hudScout2TR"></pre>
+              <pre class="vp-corner bl" id="hudScout2BL"></pre>
+              <div class="vp-msg" id="msgScout2"></div>
             </div>
           </div>
 
