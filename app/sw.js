@@ -1,4 +1,4 @@
-/* Service worker do Simulador RM (PC/navegador, tela aberta). Build: 3a1b2c21
+/* Service worker do Simulador RM (PC/navegador, tela aberta). Build: 915844ae
    App: cache-first para arquivos estáticos; index.html em network-first (sempre pega a versão nova quando online).
    Volumes vol/*.srv ficam em cache separado (srm-paid-vol-v1), que sobrevive às atualizações do app. */
 var CACHE='srm-paid-v4';
