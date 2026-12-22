@@ -13814,13 +13814,24 @@ function concatField(){
       <span class="unit">aquis.</span>
     </div></div>
     <label class="io-chip" style="margin-top:4px;display:flex;gap:6px;align-items:center;font-size:11px"><input type="checkbox" class="cc-auto" ${auto?'checked':''}><span>Automático (mínimo para o TR)</span></label>
-    <div class="cc-info" style="font-size:11px;opacity:.85;margin-top:3px"></div>`;
-  const num=wrap.querySelector('input[type=number]'), box=wrap.querySelector('.cc-auto'), info=wrap.querySelector('.cc-info');
+    <div class="cc-info" style="font-size:11px;opacity:.85;margin-top:3px"></div>
+    <div class="cc-div" style="font-size:11px;margin-top:4px;font-family:var(--mono,monospace);line-height:1.55"></div>`;
+  const num=wrap.querySelector('input[type=number]'), box=wrap.querySelector('.cc-auto'), info=wrap.querySelector('.cc-info'), dv=wrap.querySelector('.cc-div');
   const [bm,bp]=wrap.querySelectorAll('.field-box button');
   const per = Math.ceil(state.numSlices/Math.max(1,concatenations()));
   info.textContent = is3D ? '3D: sem concatenação (as partições são codificadas por fase).' : slicesPerTR()+' corte(s) por TR · necessárias '+req+' · efetivas '+concatenations()+' ('+per+' corte(s) por aquisição)';
   if(!is3D && !auto && state.concats<req){ info.style.color='#ffb74d'; info.textContent += ' — escolhidas '+state.concats+' < necessárias: o equipamento usa '+req; }
-  function sync(){ num.disabled=bm.disabled=bp.disabled=auto||is3D; box.disabled=is3D; }
+  /* divisão dos cortes entre as aquisições (intercalada: aquisição k leva os cortes k, k+C, k+2C…) */
+  (function(){
+    const N = Math.max(1, state.numSlices|0), C = Math.min(N, Math.max(1, concatenations()));
+    if(is3D){ dv.textContent = ''; return; }
+    const fmt = a => a.length<=6 ? a.join(', ') : a.slice(0,3).join(', ')+', …, '+a.slice(-2).join(', ');
+    const rows = [], show = Math.min(C, 8);
+    for(let k=0;k<show;k++){ const a=[]; for(let i=k+1;i<=N;i+=C) a.push(i); rows.push('Aq. '+(k+1)+' → '+a.length+' corte(s): '+fmt(a)); }
+    if(C>show) rows.push('… e mais '+(C-show)+' aquisição(ões)');
+    dv.innerHTML = '<b>'+C+' concatenaç'+(C>1?'ões':'ão')+' · '+N+' cortes</b><br>'+(C===1 ? 'Aq. 1 → todos os '+N+' cortes' : rows.join('<br>'));
+  })();
+  function sync(){ num.disabled=bm.disabled=bp.disabled=is3D; box.disabled=is3D; }
   sync();
   const lim=v=>Math.max(1,Math.min(64,Math.round(v)));
   box.onchange=()=>{ state.concats = box.checked ? 0 : lim(concatenations()); refreshAll(); };
