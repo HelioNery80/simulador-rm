@@ -2519,7 +2519,7 @@ reg({
   apply(c,p){
     c.toImg(); const B0=simB0(c),df=dfFat(B0),per=1000/df; // período em ms
     let te=simTE(c), tag='TE do console';
-    if(p.modo===1){ te=B0>=2.5?1.15:2.3; tag='fora de fase forçado'; } else if(p.modo===2){ te=B0>=2.5?2.3:4.6; tag='em fase forçado'; }
+    if(p.modo===1){ te=B0>=2.5?1.15:(B0<1?3.45/B0:2.3); tag='fora de fase forçado'; } else if(p.modo===2){ te=B0>=2.5?2.3:(B0<1?6.9/B0:4.6); tag='em fase forçado'; }
     const ph=2*Math.PI*df*te/1000, cp=Math.cos(ph), sp=Math.sin(ph);
     const fm=fatMap(c,p.pct), fb=boxBlur(fm.w,2,2), n=c.img.length, fi=p.intra/100;
     for(let i=0;i<n;i++){
@@ -9291,7 +9291,7 @@ E = E.concat([
 ['RM 1.5T Se: {0}','MR 1.5T Se: {0}','RM 1.5T Se: {0}'],['RM 3T Se: {0}','MR 3T Se: {0}','RM 3T Se: {0}'],
 ['Volume de referência ICBM152 T1 (cérebro)','Reference volume ICBM152 T1 (brain)','Volumen de referencia ICBM152 T1 (cerebro)'],
 ['Crânio — AXI T1 FS+C (caso de demonstração)','Skull — AXI T1 FS+C (demo case)','Cráneo — AXI T1 FS+C (caso de demostración)'],
-['1,5 T','1.5 T','1,5 T'],['3,0 T','3.0 T','3,0 T'],
+['0,2 T','0.2 T','0,2 T'],['1,5 T','1.5 T','1,5 T'],['3,0 T','3.0 T','3,0 T'],
 ['Ligado','On','Activado'],['Desligado','Off','Desactivado'],
 ['ligado','on','activado'],['desligado','off','desactivado'],
 ]);
@@ -10889,6 +10889,7 @@ function effRef(r, seq, mode){
   const prof = seqProfile(seq, mode);
   if(prof) ref = Object.assign(ref, prof);
   if(ref.TI && state.B0>=3){ const f = seq==='STIR (IR-FSE)' ? 1.2 : 1.1; ref.TI = ref.TI.map(v=>Math.round(v*f/10)*10); }
+  else if(ref.TI && state.B0<1){ const f = seq==='STIR (IR-FSE)' ? 0.6 : 0.9; ref.TI = ref.TI.map(v=>Math.round(v*f/10)*10); }
   return ref;
 }
 function snapMatrix(v){ return MATRICES.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b, MATRICES[0]); }
@@ -13646,7 +13647,7 @@ function buildParams(){
   g1.appendChild(selectField('Application', APPLICATIONS, state.application, v=>{state.application=v; refreshAll();},
     'Aplicação/técnica avançada opcional associada à sequência (nomes comerciais GE de protocolos especializados) — apenas informativo neste simulador.'));
 
-  g1.appendChild(selectField('Campo (B0)', ['1,5 T','3 T'], state.B0>=3?'3 T':'1,5 T', v=>{state.B0 = v==='3 T'?3:1.5; if(state.seq==='FLAIR (IR-FSE)'||state.seq==='STIR (IR-FSE)') state.TI=Math.round(refMidParams(effRef()).TI/10)*10; refreshAll();},
+  g1.appendChild(selectField('Campo (B0)', ['0,2 T','1,5 T','3 T'], state.B0>=3?'3 T':(state.B0<1?'0,2 T':'1,5 T'), v=>{state.B0 = v==='3 T'?3:(v==='0,2 T'?0.2:1.5); if(state.seq==='FLAIR (IR-FSE)'||state.seq==='STIR (IR-FSE)') state.TI=Math.round(refMidParams(effRef()).TI/10)*10; refreshAll();},
     'Intensidade do campo magnético. 3 T dobra o SNR potencial, mas o SAR cresce com B0² (~4x), o deslocamento químico dobra em Hz (exige BW maior), a suscetibilidade/distorção aumenta e os T1 ficam mais longos (TR/TI maiores).'));
   const equivBox = document.createElement('div'); equivBox.className='equiv-box';
   const eqSeq = VENDOR_EQUIV[state.seq] || {siemens:'—', philips:'—', canon:'—'};
@@ -13899,9 +13900,11 @@ function scanTimeMin(){
   if(state.imagingOptions.has('noPhaseWrap')) ms *= 1.5;
   return ms/1000/60;
 }
+function fatT1(){ return state.B0>=3?290:(state.B0<1?150:250); }
+function csfT1(){ return state.B0>=3?4500:(state.B0<1?3500:4000); }
 function irNullTI(T1, TR){ return Math.round(T1*Math.log(2/(1+Math.exp(-TR/T1)))); } // ponto nulo com TR finito
 function sarEstimate(){ // W/kg de corpo inteiro (didático): k · B0² · Σα² por segundo
-  const s = state.seq, b = state.B0>=3?3:1.5, sq = a=>a*a, is3D = state.mode==='3D';
+  const s = state.seq, b = state.B0<1?0.2:(state.B0>=3?3:1.5), sq = a=>a*a, is3D = state.mode==='3D';
   const gre = GRE_LIKE.includes(s);
   const perTRslices = is3D || gre ? 1 : Math.min(state.numSlices, Math.max(1, Math.floor(state.TR/sliceSlotMs())));
   let e;
@@ -13913,9 +13916,9 @@ function sarEstimate(){ // W/kg de corpo inteiro (didático): k · B0² · Σα�
   if(usesTI()) e += perTRslices*sq(180);
   return 3.1e-7*b*b*e/(state.TR/1000);
 }
-function chemShiftPx(){ return 224*(state.B0>=3?2:1)/state.bw; } // 3,5 ppm × 63,9 MHz (1,5 T) ≈ 224 Hz
+function chemShiftPx(){ return 224*(state.B0<1?0.2/1.5:(state.B0>=3?2:1))/state.bw; } // 3,5 ppm × 63,9 MHz (1,5 T) ≈ 224 Hz
 function snrRaw(p){
-  const T1 = 900*(state.B0>=3?1.25:1), T2 = 90, T2s = 45, s = state.seq, ex = Math.exp;
+  const T1 = 900*(state.B0>=3?1.25:(state.B0<1?0.55:1)), T2 = 90, T2s = 45, s = state.seq, ex = Math.exp;
   let sig;
   if(s==='FIESTA (bSSFP)'){ const a=p.flip*Math.PI/180, k=T1/T2; sig = Math.sin(a)/((k+1)-(k-1)*Math.cos(a)); }
   else if(GRE_LIKE.includes(s)){ const a=p.flip*Math.PI/180, E1=ex(-p.TR/T1); sig = Math.sin(a)*(1-E1)/(1-Math.cos(a)*E1)*ex(-p.TE/T2s); }
@@ -13930,16 +13933,17 @@ function snrRelative(){
   const cur = {TR:state.TR,TE:state.TE,TI:state.TI,flip:state.flip,FOV:state.FOV,matrix:matrixVal(),matrixP:matrixPhaseVal(),slice:state.slice,NEX:state.NEX,bw:state.bw,accel:state.accel,numSlices:state.numSlices};
   const base = snrRaw(refMidParams(effRef()));
   if(!(base>0)) return 0;
-  return Math.round(snrRaw(cur)/base*100);
+  const fld = state.B0<1 ? state.B0/1.5 : 1; /* sinal intrínseco ∝ B0: 0,2 T ≈ 13% do SNR de 1,5 T */
+  return Math.round(snrRaw(cur)/base*100*fld);
 }
 function contrastLabel(){
   const s = state.seq, b3 = state.B0>=3;
   if(s==='STIR (IR-FSE)'){
-    const n = irNullTI(b3?290:250, state.TR);
+    const n = irNullTI(fatT1(), state.TR);
     return Math.abs(state.TI-n) > 0.25*n ? 'STIR com TI inadequado — gordura não anulada (ponto nulo ≈ '+n+' ms)' : 'STIR — supressão de gordura por inversão';
   }
   if(s==='FLAIR (IR-FSE)'){
-    const n = irNullTI(b3?4500:4000, state.TR);
+    const n = irNullTI(csfT1(), state.TR);
     return Math.abs(state.TI-n) > 0.15*n ? 'FLAIR com TI inadequado — líquor não anulado (ponto nulo ≈ '+n+' ms)' : 'FLAIR — T2 com supressão de líquido';
   }
   if(s==='DWI EPI') return 'Difusão (DWI/ADC)';
@@ -13976,18 +13980,19 @@ function artifacts(){
     }
   }
   if(Math.min(matrixVal(),matrixPhaseVal()) < 224) list.push({level:'warn', text:'Matriz baixa — perda de resolução espacial e possível artefato de truncamento (Gibbs) em bordas de alto contraste.'});
+  if(state.B0<1) list.push({level:'info', text:'Campo baixo (0,2 T): o sinal intrínseco é ≈ 13% do de 1,5 T. Compense com mais médias (NEX), cortes mais espessos, matriz menor e bandwidth menor; o deslocamento químico quase some e o SAR é desprezível.'});
   const cs = chemShiftPx();
-  if(!isEPI && cs>1.5 && !fatsatOn && s!=='STIR (IR-FSE)') list.push({level:cs>2.2?'warn':'info', text:`Deslocamento químico gordura-água ≈ ${cs.toFixed(1)} pixel(s) na direção de leitura (bandwidth ${state.bw} Hz/px a ${b3?'3':'1,5'} T) — aumente a bandwidth ou use Fat Sat/STIR.`});
+  if(!isEPI && cs>1.5 && !fatsatOn && s!=='STIR (IR-FSE)') list.push({level:cs>2.2?'warn':'info', text:`Deslocamento químico gordura-água ≈ ${cs.toFixed(1)} pixel(s) na direção de leitura (bandwidth ${state.bw} Hz/px a ${b3?'3':(state.B0<1?'0,2':'1,5')} T) — aumente a bandwidth ou use Fat Sat/STIR.`});
   const esp = echoSpacing();
   if(isFSE && s!=='SSFSE' && etlEff()*esp>230) list.push({level:'warn', text:`Trem de ecos longo (≈ ${Math.round(etlEff()*esp)} ms: ETL ${etlEff()} × espaçamento ${esp.toFixed(1)} ms) — borramento T2 (blurring) e perda de contraste; aumente a bandwidth.`});
   if(isFSE && s!=='SSFSE' && state.mode==='2D' && state.TE < esp*0.9) list.push({level:'info', text:`TE (${state.TE} ms) menor que o espaçamento de eco mínimo (~${Math.round(esp)} ms) com essa bandwidth — o equipamento aumentaria o TE; aumente a bandwidth para obter TE curto.`});
   // inversão-recuperação
   if(s==='FLAIR (IR-FSE)'){
-    const n = irNullTI(b3?4500:4000, state.TR);
+    const n = irNullTI(csfT1(), state.TR);
     if(Math.abs(state.TI-n) > 0.15*n) list.push({level:'warn', text:`TI (${state.TI} ms) longe do ponto nulo do líquor (≈ ${n} ms para TR ${state.TR} ms) — o LCR não será anulado e o FLAIR perde a função.`});
   }
   if(s==='STIR (IR-FSE)'){
-    const n = irNullTI(b3?290:250, state.TR);
+    const n = irNullTI(fatT1(), state.TR);
     if(Math.abs(state.TI-n) > 0.25*n) list.push({level:'warn', text:`TI (${state.TI} ms) longe do ponto nulo da gordura (≈ ${n} ms) — a gordura não será bem suprimida.`});
     if(fatsatOn) list.push({level:'info', text:'STIR já suprime a gordura por inversão; Fat Sat espectral junto é redundante (e pode suprimir sinal de outros tecidos).'});
   }
@@ -15614,7 +15619,7 @@ loadDriveReference();
     var set = function(id, txt, cls){ var e = $(id); if(!e) return; if(e.textContent !== txt){ e.textContent = txt; if(lastTxt[id] !== undefined) tick(e.parentNode); } lastTxt[id] = txt; if(cls!==undefined) e.className = 'fxg-v'+(cls?' '+cls:''); };
     set('fxgVol', nser ? nser+(nser>1?' séries':' série') : '—');
     set('fxgMpr', state.mprEnabled ? 'ON' : 'OFF', state.mprEnabled ? 'ok' : '');
-    set('fxgB0', (state.B0>=3?'3,0':'1,5')+' T');
+    set('fxgB0', (state.B0>=3?'3,0':(state.B0<1?'0,2':'1,5'))+' T');
     set('fxgTrte', state.TR+'/'+state.TE+' ms');
     set('fxgSnr', snr+'%', lv('snr',snr));
     set('fxgSar', sar.toFixed(1)+' W/kg', lv('sar',sar));
@@ -15921,6 +15926,7 @@ effRef = function(r, seq, mode){
     if(o){
       ref = Object.assign({}, ref, o);
       if(o.TI && state.B0 >= 3) ref.TI = o.TI.map(function(v){ return Math.round(v*1.1/10)*10; });
+      else if(o.TI && state.B0 < 1) ref.TI = o.TI.map(function(v){ return Math.round(v*(s==='STIR (IR-FSE)'?0.6:0.9)/10)*10; });
     }
   }catch(e){}
   return ref;
@@ -15934,8 +15940,8 @@ seqTERange = function(){
 };
 
 /* ---------- 2) Protocolo sequencial por região (substitui o genérico "corpo/cardio/vascular/mama") ---------- */
-function fOut(){ return state.B0 >= 3 ? 1.15 : 2.3; }
-function fIn(){ return state.B0 >= 3 ? 2.3 : 4.6; }
+function fOut(){ return state.B0 >= 3 ? 1.15 : (state.B0 < 1 ? 17.3 : 2.3); }
+function fIn(){ return state.B0 >= 3 ? 2.3 : (state.B0 < 1 ? 34.5 : 4.6); }
 var G = 'Gradient Echo', FS = 'Fast Spin Echo', V = 'Vascular', EPI = 'Echo Planar Imaging';
 var T2 = {family:FS, seq:'FSE (T2/DP)'}, SSF = {family:FS, seq:'SSFSE'}, DWI = {family:EPI, seq:'DWI EPI'};
 var T1G2 = {family:G, seq:'SPGR (T1)', mode:'2D'}, T1G3 = {family:G, seq:'SPGR (T1)', mode:'3D'};
