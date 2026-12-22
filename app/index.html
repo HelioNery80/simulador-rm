@@ -926,6 +926,7 @@ body.fx-scanning #protocolList .task-row.selected{animation:fxRow 1.1s ease-in-o
 #fxMap .ax{fill:none;stroke:var(--fx-edge);stroke-width:.8}
 #fxMap .cr{fill:none;stroke:var(--fx-neon);stroke-width:.6;stroke-dasharray:2 2;opacity:.8}
 #fxMap #fxPt{transition:transform .45s var(--fx-ease);}
+#fxMap{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;}#fxMap.fx-drag{cursor:grabbing;}#fxMap.fx-drag #fxPt{transition:none;}#fxMap:focus-visible{outline:1px solid var(--fx-neon);outline-offset:2px;}
 #fxMap .pt{fill:var(--fx-neon);stroke:var(--fxg-ink);stroke-width:1;filter:drop-shadow(0 0 4px var(--fx-neon));}
 #fxMap .pr{fill:none;stroke:var(--fx-neon);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:fxPing 2s ease-out infinite;}
 @keyframes fxPing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
@@ -15522,6 +15523,48 @@ loadDriveReference();
     var tx = $('fxMapTxt'); if(tx){ var c = ''; try{ c = contrastLabel(); }catch(e){} tx.textContent = (c||'') ; }
   }
 
+  /* arrastar a bolinha do mapa em qualquer direção muda TR (horizontal, escala log) e TE (vertical); setas do teclado também */
+  function snapTo(v, r){ var st = r[2] || 1, d = String(st).indexOf('.')<0 ? 0 : String(st).split('.')[1].length; v = Math.round(v/st)*st; return +Math.max(r[0], Math.min(r[1], v)).toFixed(d); }
+  function setTRTE(tr, te){
+    if(typeof state === 'undefined' || typeof seqTRRange !== 'function' || typeof seqTERange !== 'function') return;
+    var rt = seqTRRange(), re = seqTERange();
+    if(tr != null){ if(state.trAuto) state.trAuto = false; state.TR = snapTo(tr, rt); }
+    if(te != null) state.TE = snapTo(te, re);
+    if(typeof refreshAll === 'function') refreshAll();
+  }
+  function bindMap(){
+    var svg = $('fxMap'); if(!svg || svg._fxBound) return; svg._fxBound = true;
+    svg.setAttribute('tabindex','0');
+    var pend = null, raf = 0, drag = false;
+    function pos(ev){
+      var m = svg.getScreenCTM(); if(!m) return null;
+      var q = svg.createSVGPoint(); q.x = ev.clientX; q.y = ev.clientY; q = q.matrixTransform(m.inverse());
+      var fx = Math.max(0, Math.min(1, (q.x - X0)/(X1 - X0))), fy = Math.max(0, Math.min(1, (Y1 - q.y)/(Y1 - Y0)));
+      return [50*Math.exp(fx*Math.log(200)), fy*200];
+    }
+    function flush(){ raf = 0; if(pend){ setTRTE(pend[0], pend[1]); pend = null; } }
+    function move(ev){ var p = pos(ev); if(!p) return; pend = p; if(!raf) raf = requestAnimationFrame(flush); }
+    svg.addEventListener('pointerdown', function(ev){
+      if(ev.button !== undefined && ev.button !== 0) return;
+      drag = true; svg.classList.add('fx-drag'); try{ svg.setPointerCapture(ev.pointerId); }catch(e){}
+      try{ svg.focus({preventScroll:true}); }catch(e){}
+      move(ev); ev.preventDefault();
+    });
+    svg.addEventListener('pointermove', function(ev){ if(drag) move(ev); });
+    function end(){ if(!drag) return; drag = false; svg.classList.remove('fx-drag'); if(raf){ cancelAnimationFrame(raf); flush(); } }
+    svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end); svg.addEventListener('lostpointercapture', end);
+    svg.addEventListener('keydown', function(ev){
+      var k = ev.key, big = ev.shiftKey ? 5 : 1, rt, re;
+      if(k!=='ArrowLeft' && k!=='ArrowRight' && k!=='ArrowUp' && k!=='ArrowDown') return;
+      try{ rt = seqTRRange(); re = seqTERange(); }catch(e){ return; }
+      if(k==='ArrowLeft') setTRTE(state.TR - (rt[2]||1)*big, null);
+      else if(k==='ArrowRight') setTRTE(state.TR + (rt[2]||1)*big, null);
+      else if(k==='ArrowUp') setTRTE(null, state.TE + (re[2]||1)*big);
+      else setTRTE(null, state.TE - (re[2]||1)*big);
+      ev.preventDefault();
+    });
+  }
+
   /* ---------- números "rolando" ao mudar ---------- */
   function tick(el){
     if(!el || RM) return;
@@ -15591,7 +15634,7 @@ loadDriveReference();
     ['roTime','roSnr','roSar','roArtCount','scoreValue'].forEach(watchTxt);
   }
 
-  buildMap();
+  buildMap(); bindMap();
   window.fxGlobalUpdate = update;
   /* o fim da execução do protocolo não chama refreshAll: observa o botão ▶ */
   try{
